@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 1: The Student Debate on AI — STCM 250 Interactive E-Book</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Merriweather (Textbook Serif), Inter (Crisp UI), Patrick Hand (Comic Emotion Labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Patrick+Hand&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            desk: '#E6DFD1',
+            paper: '#FAF7F0',
+            paperEdge: '#EFE8D8',
+            ink: '#0E3446',
+            tealDark: '#115E78',
+            tealBorder: '#0A3747',
+            amberGlow: '#F59E0B',
+            amberSoft: '#FEF3C7',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Merriweather', 'Georgia', 'serif'],
+            comic: ['Patrick Hand', 'cursive'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background: radial-gradient(circle at 50% 30%, #F4EFE4 0%, #E6DFD1 60%, #D7CEBC 100%);
+      color: #0E3446;
+      font-family: 'Inter', system-ui, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* 3D Book Stage */
+    .book-stage {
+      perspective: 2200px;
+    }
+
+    /* Hardbound Textbook Cover */
+    .book-cover {
+      background: linear-gradient(135deg, #164860 0%, #0E3446 58%, #08202C 100%);
+      box-shadow:
+        -10px 0 0 #061821,
+        -14px 4px 14px rgba(8, 32, 44, 0.35),
+        14px 20px 44px rgba(14, 52, 70, 0.35),
+        inset 18px 0 24px rgba(0, 0, 0, 0.25),
+        inset -2px 0 4px rgba(255, 255, 255, 0.14);
+      border-radius: 6px 20px 20px 6px;
+      position: relative;
+    }
+    .book-cover::before {
+      content: '';
+      position: absolute;
+      left: 26px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(90deg, rgba(0,0,0,0.45), rgba(255,255,255,0.14));
+    }
+
+    /* Open E-Book Binding Frame with Stacked Paper Edges */
+    .ebook-binding {
+      background: #0E3446;
+      padding: 10px 14px 14px 14px;
+      border-radius: 18px;
+      box-shadow:
+        0 24px 56px rgba(14, 52, 70, 0.26),
+        0 8px 20px rgba(0, 0, 0, 0.14);
+      position: relative;
+    }
+    .ebook-page-sheet {
+      position: relative;
+      background: #FAF7F0;
+      border-radius: 10px;
+      box-shadow:
+        -5px 0 0 #ECE4D3,
+        -9px 0 0 #E0D6C1,
+        5px 0 0 #ECE4D3,
+        9px 0 0 #E0D6C1,
+        inset 14px 0 26px rgba(14, 52, 70, 0.05),
+        inset -14px 0 26px rgba(14, 52, 70, 0.05);
+      overflow: hidden;
+    }
+
+    /* 3D Page-Flip Overlay Sheet */
+    .flip-overlay {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      z-index: 35;
+      pointer-events: none;
+      transform-style: preserve-3d;
+      display: none;
+    }
+    .flip-overlay.flipping-next {
+      display: block;
+      right: 0;
+      transform-origin: left center;
+      animation: flipPageNext 0.58s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+    }
+    .flip-overlay.flipping-prev {
+      display: block;
+      left: 0;
+      transform-origin: right center;
+      animation: flipPagePrev 0.58s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+    }
+    .flip-sheet-face {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #EDE5D4 0%, #FAF7F0 18%, #FAF7F0 86%, #E8DFCC 100%);
+      backface-visibility: hidden;
+      border-radius: 0 10px 10px 0;
+      box-shadow: inset 0 0 24px rgba(14, 52, 70, 0.08);
+    }
+    .flip-sheet-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(270deg, #EDE5D4 0%, #FAF7F0 18%, #FAF7F0 86%, #E8DFCC 100%);
+      backface-visibility: hidden;
+      transform: rotateY(180deg);
+      border-radius: 10px 0 0 10px;
+      box-shadow: inset 0 0 24px rgba(14, 52, 70, 0.08);
+    }
+    @keyframes flipPageNext {
+      0% { transform: rotateY(0deg); box-shadow: -8px 0 24px rgba(0,0,0,0.08); }
+      50% { box-shadow: -18px 0 34px rgba(0,0,0,0.22); }
+      100% { transform: rotateY(-180deg); box-shadow: 0 0 0 rgba(0,0,0,0); }
+    }
+    @keyframes flipPagePrev {
+      0% { transform: rotateY(0deg); box-shadow: 8px 0 24px rgba(0,0,0,0.08); }
+      50% { box-shadow: 18px 0 34px rgba(0,0,0,0.22); }
+      100% { transform: rotateY(180deg); box-shadow: 0 0 0 rgba(0,0,0,0); }
+    }
+
+    /* Signature Top Scene Panel (matches user wireframe) */
+    .scene-panel-box {
+      border: 2.5px solid #0E3446;
+      border-radius: 32px;
+      overflow: hidden;
+      background: #FFFFFF;
+      position: relative;
+      box-shadow: 0 6px 20px rgba(14, 52, 70, 0.08);
+    }
+
+    /* Signature Bottom Transcription Bar (matches user wireframe) */
+    .transcription-bar {
+      background: #115E78;
+      border: 2.5px solid #0A3747;
+      color: #FFFFFF;
+      border-radius: 6px;
+      padding: 18px 24px;
+      box-shadow: 0 4px 14px rgba(10, 55, 71, 0.16);
+    }
+
+    /* Dark-Teal Oval Comic Speech Bubble (matches user wireframe) */
+    .oval-bubble-btn {
+      background: #115E78;
+      border: 2.2px solid #0A3747;
+      color: #FFFFFF;
+      border-radius: 9999px;
+      position: relative;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+      box-shadow: 0 4px 10px rgba(10, 55, 71, 0.22);
+    }
+    .oval-bubble-btn:hover {
+      transform: translateY(-2px);
+      background: #146F8E;
+    }
+    .oval-bubble-btn::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 9px solid transparent;
+      border-right: 9px solid transparent;
+      border-top: 11px solid #0A3747;
+    }
+    .oval-bubble-btn::before {
+      content: '';
+      position: absolute;
+      bottom: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-top: 9px solid #115E78;
+      z-index: 2;
+      transition: border-top-color 0.2s ease;
+    }
+    .oval-bubble-btn:hover::before {
+      border-top-color: #146F8E;
+    }
+
+    /* Active Speaking Bubble Glow */
+    .oval-bubble-active {
+      border-color: #F59E0B !important;
+      background: #0E4F66 !important;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.42), 0 8px 18px rgba(10, 55, 71, 0.3) !important;
+      transform: translateY(-3px) scale(1.03);
+    }
+    .oval-bubble-active::after {
+      border-top-color: #F59E0B !important;
+    }
+    .oval-bubble-active::before {
+      border-top-color: #0E4F66 !important;
+    }
+
+    /* Speaking Character Spotlight Bounce */
+    @keyframes charSpeakBounce {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-5px) scale(1.04); }
+    }
+    .char-speaking {
+      animation: charSpeakBounce 0.9s ease-in-out infinite;
+    }
+    .char-speaking .speaking-ring {
+      opacity: 1 !important;
+      transform: scale(1.06);
+    }
+
+    /* Equalizer Bars */
+    @keyframes eqAnim {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+    .eq-bar {
+      width: 3px;
+      height: 4px;
+      border-radius: 9999px;
+      background: #F59E0B;
+    }
+    .eq-active .eq-bar:nth-child(1) { animation: eqAnim 0.55s ease-in-out infinite 0.0s; }
+    .eq-active .eq-bar:nth-child(2) { animation: eqAnim 0.55s ease-in-out infinite 0.14s; }
+    .eq-active .eq-bar:nth-child(3) { animation: eqAnim 0.55s ease-in-out infinite 0.28s; }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen antialiased selection:bg-amberSoft selection:text-ink">
+
+  <!-- STICKY TOP TEXTBOOK BAR -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur border-b-2 border-ink/15 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2">
+      <!-- Book Title -->
+      <div class="flex items-center gap-2.5">
+        <button type="button" onclick="goToPage(0)" title="Return to Cover"
+                class="w-8 h-8 rounded-lg bg-ink text-amberGlow font-serif font-black text-xs flex items-center justify-center shadow-sm hover:bg-tealDark transition shrink-0">
+          U1
+        </button>
+        <div>
+          <div class="font-serif font-bold text-xs sm:text-sm text-ink leading-tight">Unit 1: The Student Debate on AI</div>
+          <div class="text-[11px] font-medium text-slate-600">STCM 250 Interactive Reader</div>
+        </div>
+      </div>
+
+      <!-- Page / Scene Jump Pills -->
+      <nav id="top-nav-pills" class="flex items-center gap-1 overflow-x-auto py-0.5 max-w-full" aria-label="Page navigation">
+        <!-- Populated by JS -->
+      </nav>
+
+      <!-- Right Controls: Play Scene, Studio, Heard Counter -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="play-scene-btn" type="button"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-amberGlow hover:bg-amber-600 text-ink shadow-sm transition active:scale-95">
+          <svg id="play-scene-icon" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+          <span id="play-scene-label">Play Scene</span>
+        </button>
+
+        <button id="open-studio-btn" type="button"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-ink text-ink hover:text-white border border-ink/30 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+          <span class="hidden sm:inline">Customize Art, Scripts &amp; Audio</span>
+          <span class="sm:hidden">Studio</span>
+        </button>
+
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-tealDark/10 text-tealDark border border-tealDark/25">
+          <span id="heard-counter">0 / 16 Heard</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN E-BOOK STAGE -->
+  <main class="flex-1 flex flex-col items-center justify-center px-3 sm:px-6 py-5 sm:py-6">
+    <div class="w-full max-w-5xl book-stage relative flex items-center justify-center">
+
+      <!-- Desktop Floating Left Arrow -->
+      <button id="prev-arrow-btn" type="button" onclick="prevPage()" aria-label="Previous page"
+              class="hidden xl:flex absolute -left-14 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-white/95 hover:bg-ink text-ink hover:text-white border-2 border-ink/25 shadow-md items-center justify-center transition disabled:opacity-30 disabled:pointer-events-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+      </button>
+
+      <!-- PAGE 0: HARDBOUND COVER -->
+      <section id="cover-view" class="w-full max-w-lg mx-auto">
+        <div class="book-cover text-white p-7 sm:p-9 min-h-[540px] flex flex-col justify-between border-2 border-amberGlow/45">
+          <div class="pl-5">
+            <div class="border-t-2 border-b border-amberGlow/70 py-1.5 flex items-center justify-between text-[11px] font-bold tracking-[0.18em] text-amberGlow uppercase">
+              <span>STCM 250 Interactive Reader</span>
+              <span>Digital Edition</span>
+            </div>
+
+            <div class="text-center mt-7">
+              <span class="inline-block px-3 py-0.5 rounded-full bg-amberGlow/20 border border-amberGlow/50 text-amberGlow text-xs font-bold tracking-widest uppercase mb-3">
+                Unit 1
+              </span>
+              <h1 class="font-serif text-3xl sm:text-4xl font-black leading-tight text-white">
+                The Student Debate on AI
+              </h1>
+              <div class="w-20 h-0.5 bg-amberGlow mx-auto my-4"></div>
+              <p class="text-sm text-slate-200 font-medium">
+                Thy · Kaleena · Cecilia · Neftali
+              </p>
+            </div>
+
+            <!-- Mini Preview of All 4 Characters on Cover -->
+            <div id="cover-cast-preview" class="mt-7 grid grid-cols-4 gap-2 bg-white/10 backdrop-blur-sm rounded-2xl p-3 border border-white/15">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="pl-5 pt-7 text-center">
+            <button type="button" onclick="goToPage(1)"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-amberGlow hover:bg-amber-400 text-ink font-extrabold text-sm sm:text-base shadow-lg active:scale-95 transition">
+              <span>Open Textbook</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <p class="text-[11px] text-slate-300/85 mt-3">
+              Use ← / → arrow keys to flip pages · Click any teal speech bubble to listen
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- OPEN E-BOOK PAGE VIEW (PAGES 1–5) -->
+      <section id="open-book-view" class="hidden w-full ebook-binding">
+        <div class="ebook-page-sheet">
+          <!-- 3D Page-Flip Overlay -->
+          <div id="flip-overlay" class="flip-overlay">
+            <div class="flip-sheet-face"></div>
+            <div class="flip-sheet-back"></div>
+          </div>
+
+          <!-- Dynamic Page Container -->
+          <div id="page-content" class="p-4 sm:p-6 md:p-7">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Desktop Floating Right Arrow -->
+      <button id="next-arrow-btn" type="button" onclick="nextPage()" aria-label="Next page"
+              class="hidden xl:flex absolute -right-14 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-white/95 hover:bg-ink text-ink hover:text-white border-2 border-ink/25 shadow-md items-center justify-center transition disabled:opacity-30 disabled:pointer-events-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </main>
+
+  <!-- BOTTOM PAGE-TURN FOOTER BAR -->
+  <footer class="sticky bottom-0 z-30 bg-paper/95 backdrop-blur border-t border-ink/15 px-4 py-2">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+      <button id="footer-prev-btn" type="button" onclick="prevPage()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-ink border border-ink/25 hover:bg-ink hover:text-white transition disabled:opacity-35 disabled:pointer-events-none">
+        ← Previous Page
+      </button>
+      <div id="footer-page-indicator" class="font-serif text-xs font-bold text-ink/75">Cover</div>
+      <button id="footer-next-btn" type="button" onclick="nextPage()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-ink text-white hover:bg-tealDark transition disabled:opacity-35 disabled:pointer-events-none">
+        Next Page →
+      </button>
+    </div>
+  </footer>
+
+  <!-- 3-TAB PRODUCTION STUDIO MODAL: ART, AUDIO, SCRIPTS -->
+  <div id="studio-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 backdrop-blur-sm p-4">
+    <div class="bg-paper rounded-2xl border-2 border-ink shadow-2xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 bg-ink text-white flex items-center justify-between">
+        <div>
+          <h2 class="font-serif text-lg font-bold">Customize Art, Scripts &amp; Audio</h2>
+          <p class="text-xs text-slate-200 mt-0.5">Upload Open Peeps portraits, swap voiceover MP3/WAV files, or edit scripts live.</p>
+        </div>
+        <button id="close-studio-btn" type="button" class="p-1.5 rounded-lg hover:bg-white/15 transition" aria-label="Close studio">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- 3 Studio Tabs -->
+      <div class="flex border-b border-ink/20 bg-paperEdge px-5 pt-2 gap-1.5 overflow-x-auto">
+        <button id="tab-btn-art" type="button" onclick="switchStudioTab('art')"
+                class="px-4 py-2 text-xs sm:text-sm font-bold rounded-t-lg border-t border-l border-r border-ink/20 bg-paper text-ink whitespace-nowrap">
+          1. Open Peeps Art
+        </button>
+        <button id="tab-btn-audio" type="button" onclick="switchStudioTab('audio')"
+                class="px-4 py-2 text-xs sm:text-sm font-bold rounded-t-lg text-slate-600 hover:text-ink whitespace-nowrap">
+          2. Voiceover Audio (16)
+        </button>
+        <button id="tab-btn-scripts" type="button" onclick="switchStudioTab('scripts')"
+                class="px-4 py-2 text-xs sm:text-sm font-bold rounded-t-lg text-slate-600 hover:text-ink whitespace-nowrap">
+          3. Edit Scripts
+        </button>
+      </div>
+
+      <!-- Tab 1: Open Peeps Art -->
+      <div id="tab-panel-art" class="p-5 overflow-y-auto space-y-4">
+        <div class="bg-amberSoft/75 border border-amberGlow/40 rounded-xl p-3 text-xs sm:text-sm text-ink">
+          <strong>Open Peeps Ready:</strong> Upload a PNG or SVG exported from <strong>openpeeps.com</strong> for any student below—it will cleanly replace their avatar across all 4 scenes.
+        </div>
+        <div id="studio-art-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Tab 2: Voiceover Audio -->
+      <div id="tab-panel-audio" class="hidden p-5 overflow-y-auto space-y-4">
+        <div class="bg-amberSoft/75 border border-amberGlow/40 rounded-xl p-3 text-xs sm:text-sm text-ink">
+          <strong>Team Audio Loader:</strong> Upload your <code class="bg-white px-1 rounded font-mono text-[11px]">.mp3</code> or <code class="bg-white px-1 rounded font-mono text-[11px]">.wav</code> clips to override the built-in browser speech preview. When hosting, you can also place files in <code class="bg-white px-1 rounded font-mono text-[11px]">./audio/sceneX_character.mp3</code>.
+        </div>
+        <div id="studio-audio-list" class="divide-y divide-ink/15 border border-ink/20 rounded-xl bg-white"></div>
+      </div>
+
+      <!-- Tab 3: Edit Scripts -->
+      <div id="tab-panel-scripts" class="hidden p-5 overflow-y-auto space-y-4">
+        <div class="bg-amberSoft/75 border border-amberGlow/40 rounded-xl p-3 text-xs sm:text-sm text-ink">
+          <strong>Live Script Editor:</strong> Edit any character's dialogue below (great for pasting Thy &amp; Neftali's finalized lines). Changes immediately update the Transcription bar and browser preview voice.
+        </div>
+        <div id="studio-scripts-list" class="space-y-4"></div>
+      </div>
+
+      <div class="px-6 py-3 bg-paperEdge border-t border-ink/15 flex items-center justify-between">
+        <span id="studio-status" class="text-xs font-semibold text-tealDark">0 custom art · 0 custom audio</span>
+        <button id="done-studio-btn" type="button" class="px-4 py-1.5 rounded-lg bg-ink text-white text-xs sm:text-sm font-bold hover:bg-tealDark transition">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST MESSAGE (No alert()) -->
+  <div id="toast-box" class="fixed bottom-16 right-5 z-50 hidden max-w-sm bg-ink text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg border border-amberGlow/50"></div>
+
+  <script>
+    // =========================================================================
+    // 1. CHARACTER METADATA & 6-PAGE E-BOOK DATA
+    // =========================================================================
+    const CHARACTERS = {
+      cecilia: {
+        id: 'cecilia',
+        name: 'Cecilia',
+        major: 'Psychology',
+        stance: 'Cautiously Against AI',
+        aura: '#D6ECEF',
+        badgeBg: 'bg-teal-700',
+        voice: { pitch: 1.05, rate: 0.96 }
+      },
+      kaleena: {
+        id: 'kaleena',
+        name: 'Kaleena',
+        major: 'Strategic Communication',
+        stance: 'Cautiously For AI',
+        aura: '#FBE3DA',
+        badgeBg: 'bg-orange-700',
+        voice: { pitch: 1.15, rate: 1.02 }
+      },
+      thy: {
+        id: 'thy',
+        name: 'Thy',
+        major: 'Computer Science',
+        stance: 'Pro-AI / Pressured',
+        aura: '#DDE6F7',
+        badgeBg: 'bg-blue-700',
+        voice: { pitch: 1.18, rate: 1.05 }
+      },
+      neftali: {
+        id: 'neftali',
+        name: 'Neftali',
+        major: 'Biology / Pre-Med',
+        stance: 'Critical & Values-Driven',
+        aura: '#EBE1F6',
+        badgeBg: 'bg-purple-700',
+        voice: { pitch: 0.86, rate: 0.96 }
+      }
+    };
+
+    const CHAR_ORDER = ['cecilia', 'kaleena', 'thy', 'neftali'];
+
+    const PAGES = [
+      { id: 0, pill: 'Cover', title: 'Cover', type: 'cover' },
+      {
+        id: 1,
+        pill: '1: Quad',
+        pageNum: 1,
+        title: 'Scene 1 — Campus Quad: Four Majors, Four Lenses',
+        location: 'University Campus Quad · Sunny Afternoon',
+        bgKey: 'quad',
+        type: 'scene',
+        concept: {
+          title: 'Science–Society Interdependence & Disciplinary Perspectives',
+          citation: 'STCM 250 Core Framework',
+          body: 'Emerging technologies never exist in a vacuum. Each academic discipline frames AI through its own values—whether interpersonal empathy in Psychology, audience trust in Strategic Communication, efficiency in Computer Science, or patient ethics in Biology.'
+        },
+        lines: {
+          cecilia: {
+            bubbleId: 'scene1_cecilia',
+            emotion: 'concerned',
+            isDraft: false,
+            text: "Psychology studies how people act, think, and feel with research to figure out why we do things as humans. As a student in the psychology major, AI use is very, very limited, often the extent to which it is used to make studying for exams a light task by creating practice problems to reflect and utilize alongside the textbook and written notes from class. In the classroom, we reflect and analyze how AI is interfering with relationships with others. With this research and discussion in class, many of the relationships with AI hurt interpersonal relations with one another as there is very little human connection, which is what allows for empathy, self-awareness, and our ways of self-regulation. Overall, AI in psychology is typically valued as the idea that constant use of it can hurt and damage one's relationships with humans as it deletes the need for asking someone for help or simply an opinion; however, many students find it helpful when used on a surface level of asking for study help regarding making exams to have hypothetical questions to expand and dig deep on the topics they are studying in class. The use of AI in this respective major is seen as a negative when regarding the basis of human interaction and well-being, but used for creation of study materials makes AI a tool used in academics that should only be used in moderation."
+          },
+          kaleena: {
+            bubbleId: 'scene1_kaleena',
+            emotion: 'thoughtful',
+            isDraft: false,
+            text: "Strategic communication is about planning how a brand, organization, or person shares its message so it reaches the right audience in the right way. As a strategic communication major, I see AI used much more often than in many other majors because it's quickly becoming part of the industry itself. Professionals use AI to brainstorm campaign ideas, draft social media captions, sort through audience data, and track what people are saying about a brand online. In class, we talk about both sides. AI can save time on the busy work, but it also raises big questions about honesty and trust. If a company posts AI-generated content without telling its audience, or if AI creates fake images or false information, it can damage a brand's reputation fast. Overall, AI in strategic communication is seen as a useful tool that's here to stay, but one that has to be used ethically and transparently. The human side of the work still matters most: understanding people, building relationships, and telling stories that feel real."
+          },
+          thy: {
+            bubbleId: 'scene1_thy',
+            emotion: 'stressed',
+            isDraft: true,
+            text: "In Computer Science, AI coding assistants and debugging tools are practically everywhere in our labs. They help us untangle syntax errors and explore complex algorithms way faster, which feels huge when deadlines pile up. At the same time, there is constant pressure to build faster and faster—and I worry whether relying on autocomplete keeps students from truly mastering the core fundamentals underneath the code."
+          },
+          neftali: {
+            bubbleId: 'scene1_neftali',
+            emotion: 'thoughtful',
+            isDraft: true,
+            text: "In Biology and pre-med courses, we see how AI is already transforming diagnostic imaging, clinical research, and protein modeling. That scientific progress is genuinely exciting—but new science never exists in a vacuum. Every algorithm trained on medical data raises real ethical stakes for patient safety, fairness, and human accountability."
+          }
+        }
+      },
+      {
+        id: 2,
+        pill: '2: Stances',
+        pageNum: 2,
+        title: 'Scene 2 — Campus Study Lounge: Personal Stances & Viral Hype',
+        location: 'Student Study Lounge · Digital Noticeboard',
+        bgKey: 'lounge',
+        type: 'scene',
+        concept: {
+          title: 'Social Amplification of Risk Framework (SARF) & Algorithmic Hype',
+          citation: 'Wirz et al. (2018); Kasperson et al. (1988)',
+          body: 'Social media platforms act as powerful amplification stations where uncontrolled user engagement magnifies fear and career panic—creating ripple effects that push students to react emotionally rather than evaluate balanced evidence.'
+        },
+        lines: {
+          cecilia: {
+            bubbleId: 'scene2_cecilia',
+            emotion: 'concerned',
+            isDraft: false,
+            text: "Personally, I am indifferent about AI. This is because of the real-time issues I have researched and discussed in my psychology classes, which showcase how long-term dependence on this can hurt us as a society with the lack of interpersonal connections. Why I am indifferent is due to the idea that surface-level use of it for studying is seen as a typical and decently reliable source for making personalized quizzes for difficult classes one might take. But if I had to choose, I would say I am pretty against AI usage as it damages social aspects of the human lifestyle and there are other ways to reach study tools rather than just turning to AI."
+          },
+          kaleena: {
+            bubbleId: 'scene2_kaleena',
+            emotion: 'optimistic',
+            isDraft: false,
+            text: "Personally, I'm cautiously in favor of AI. As a social media intern for a local farmers market, I can see how AI could help with things like coming up with post ideas or fixing my wording when I'm stuck. At the same time, I've learned in my classes how quickly audiences lose trust when something feels fake or impersonal. That's why I think AI should be a starting point, not the final product. If I had to choose, I'd say I'm for AI as long as there's a real person behind it making the decisions, checking the facts, and making sure the message actually sounds human."
+          },
+          thy: {
+            bubbleId: 'scene2_thy',
+            emotion: 'stressed',
+            isDraft: true,
+            text: "Honestly, I feel stuck in the middle. Every time I open TikTok or LinkedIn, viral tech influencers shout that 'AI won't replace you—someone using 10 AI tools will,' or claim traditional degrees are already obsolete. Meanwhile, my professors warn us about academic integrity. It's exhausting trying to figure out how to stay employable without crossing an ethical line."
+          },
+          neftali: {
+            bubbleId: 'scene2_neftali',
+            emotion: 'skeptical',
+            isDraft: true,
+            text: "Notice what's happening on that screen behind us, Thy. Under the Social Amplification of Risk Framework, social media algorithms reward extreme fear and viral hype because outrage drives clicks. Those posts turn normal career uncertainty into panic, pushing students to react emotionally instead of checking balanced evidence."
+          }
+        }
+      },
+      {
+        id: 3,
+        pill: '3: Debate',
+        pageNum: 3,
+        title: 'Scene 3 — Student Union Auditorium: The Debate Clash',
+        location: 'Student Union Auditorium · Campus Panel Forum',
+        bgKey: 'auditorium',
+        type: 'scene',
+        concept: {
+          title: 'Technology Stigmatization & Motivated Reasoning',
+          citation: 'Wirz et al. (2018); STCM 250 Course Readings',
+          body: 'Stigmatizing a technology or its users polarizes campus dialogue, while motivated reasoning causes us to accept studies and headlines that confirm our preexisting gut feelings and dismiss evidence that challenges our side.'
+        },
+        lines: {
+          cecilia: {
+            bubbleId: 'scene3_cecilia',
+            emotion: 'skeptical',
+            isDraft: true,
+            text: "Even if we avoid viral panic, look at what happens in everyday campus life. When students default to chatbots instead of asking a classmate, visiting office hours, or working with a tutor, we quietly erode empathy and real academic community. Convenience shouldn't come at the cost of human connection."
+          },
+          kaleena: {
+            bubbleId: 'scene3_kaleena',
+            emotion: 'skeptical',
+            isDraft: true,
+            text: "I completely agree that human connection comes first, Cecilia—but labeling every student who touches AI as dishonest is its own stereotype. Technology stigmatization shuts down honest conversation. Ethical transparency is the difference between using AI responsibly as a brainstorm tool and letting it replace your voice."
+          },
+          thy: {
+            bubbleId: 'scene3_thy',
+            emotion: 'stressed',
+            isDraft: true,
+            text: "Wait—I was about to cite productivity studies showing AI helps coders solve technical tasks faster, while ignoring the retention studies right next to it on the projector! It's honestly way too easy to cherry-pick whichever study backs up what you already want to believe."
+          },
+          neftali: {
+            bubbleId: 'scene3_neftali',
+            emotion: 'thoughtful',
+            isDraft: true,
+            text: "That's motivated reasoning in action on all sides. Our preexisting gut attitudes toward AI shape which statistics, headlines, and peer stories we accept or dismiss. If we only argue to defend our label—pro-AI versus anti-AI—we miss the deeper question of what genuine learning requires."
+          }
+        }
+      },
+      {
+        id: 4,
+        pill: '4: Café',
+        pageNum: 4,
+        title: 'Scene 4 — Campus Coffee Shop: The Reality Check',
+        location: 'Campus Coffee Shop · Golden Hour',
+        bgKey: 'cafe',
+        type: 'scene',
+        concept: {
+          title: 'Value-Based Narrative Trust & Cognition Goal',
+          citation: 'Yang, Arpan, Ophir, & Shah (2026)',
+          body: 'Leading with shared, benevolent values—like genuine learning, honesty, and care for others—builds trustworthiness and character identification far more effectively than fear or hype, supporting our unit goal of critical cognition.'
+        },
+        lines: {
+          cecilia: {
+            bubbleId: 'scene4_cecilia',
+            emotion: 'thoughtful',
+            isDraft: true,
+            text: "Talking this through over coffee actually feels a lot healthier than pure fear. Setting clear, human-centered boundaries—keeping real relationships and empathy first, while allowing transparent, limited study aids in moderation—is a middle ground I can respect."
+          },
+          kaleena: {
+            bubbleId: 'scene4_kaleena',
+            emotion: 'optimistic',
+            isDraft: true,
+            text: "Exactly! It comes back to benevolence and honesty. When students lead with shared values—genuine learning, fact-checking, and transparency—instead of hiding shortcuts or judging each other, trust grows across every major."
+          },
+          thy: {
+            bubbleId: 'scene4_thy',
+            emotion: 'thoughtful',
+            isDraft: true,
+            text: "I'm definitely muting those fear-mongering career accounts tonight. Going forward, I want to use AI strictly to quiz my understanding and check my logic—never to bypass the struggle that actually builds real skill."
+          },
+          neftali: {
+            bubbleId: 'scene4_neftali',
+            emotion: 'optimistic',
+            isDraft: true,
+            text: "That's our real takeaway for Unit 1. Technology doesn't decide our values—we do. When we look past peer stereotypes, viral misinformation, and our own motivated reasoning, we can use AI critically, ethically, and on our own terms."
+          }
+        }
+      },
+      {
+        id: 5,
+        pill: '5: Study Guide',
+        pageNum: 5,
+        title: 'Unit 1 Study Guide & Interactive Bias Check',
+        type: 'study'
+      }
+    ];
+
+    const GLOSSARY = [
+      {
+        term: 'Science–Society Interdependence',
+        cite: 'STCM 250 Core Framework',
+        def: 'Emerging AI technologies do not exist in a vacuum; they reshape academic norms, career pressure, and ethics, while student culture and social values actively shape how AI is judged and used.'
+      },
+      {
+        term: 'Social Amplification of Risk (SARF)',
+        cite: 'Wirz et al. (2018); Kasperson et al. (1988)',
+        def: 'Information channels—especially social media platforms—amplify risk perceptions through viral engagement, producing ripple effects like career panic or institutional distrust.'
+      },
+      {
+        term: 'Technology Stigmatization',
+        cite: 'Wirz et al. (2018); Kasperson et al. (2001)',
+        def: 'An overarching negative or skeptical label attached to a technology and its users, which can polarize campus conversations and discourage transparent, ethical norms.'
+      },
+      {
+        term: 'Motivated Reasoning',
+        cite: 'STCM 250 Course Readings',
+        def: 'The tendency for our preexisting emotional attitudes and identities to bias how we interpret objective evidence—accepting studies that confirm our view and dismissing those that challenge it.'
+      },
+      {
+        term: 'Value-Based Narrative Trust',
+        cite: 'Yang, Arpan, Ophir, & Shah (2026)',
+        def: 'Communicating benevolent, self-transcendent values (care, honesty, human well-being) builds trustworthiness and character identification far more effectively than self-enhancement or speed alone.'
+      }
+    ];
+
+    const BIAS_SCENARIOS = [
+      {
+        id: 'q1',
+        prompt: '1. A viral LinkedIn video warns: "If you graduate without mastering 10 AI automation tools, your degree is already worthless." What is your first reaction?',
+        choices: [
+          {
+            text: 'Feel panicked and start using AI on every assignment so I do not fall behind.',
+            concept: 'Social Amplification of Risk (SARF)',
+            feedback: 'Viral career-anxiety posts are engineered for high-arousal clicks (Wirz et al., 2018). Pausing to check real employer expectations and course guidelines helps you step outside algorithmic panic.'
+          },
+          {
+            text: 'Question the creator’s incentive and compare the claim against real mentors and my syllabus.',
+            concept: 'Critical AI Literacy',
+            feedback: 'Strong critical cognition! Separating engagement-driven hype from grounded academic and industry standards keeps you in control of your learning.'
+          }
+        ]
+      },
+      {
+        id: 'q2',
+        prompt: '2. You read a peer-reviewed study whose results contradict your personal stance on whether AI helps or harms college students. How do you respond?',
+        choices: [
+          {
+            text: 'Immediately look for a reason to dismiss it—my own experience already proves them wrong.',
+            concept: 'Motivated Reasoning',
+            feedback: 'When our gut feelings about AI are strong, motivated reasoning nudges us to reject uncongenial data and only embrace stats that confirm our side.'
+          },
+          {
+            text: 'Notice my gut reaction, then examine what the study actually measured and which context it applies to.',
+            concept: 'Balanced Evidence Evaluation',
+            feedback: 'Recognizing your own starting bias is the key to evaluating AI evidence fairly across different majors and tasks.'
+          }
+        ]
+      },
+      {
+        id: 'q3',
+        prompt: '3. You use AI to brainstorm 5 headline ideas for a campus club flyer, then write and fact-check the final copy yourself. Should you mention it to your team?',
+        choices: [
+          {
+            text: 'Keep it quiet—people will stereotype me as lazy if they hear I used AI at all.',
+            concept: 'Technology Stigmatization',
+            feedback: 'Stigma pushes AI use underground and prevents healthy norms. Open conversation helps teams distinguish ethical brainstorming from cutting corners.'
+          },
+          {
+            text: 'Be transparent that AI was a starting point while highlighting your human fact-checking and voice.',
+            concept: 'Value-Based Narrative Trust (Yang et al., 2026)',
+            feedback: 'Leading with honesty, transparency, and care for the audience builds benevolence and lasting trust.'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. DESCRIPTIVE 2D SVG CAMPUS SCENE BACKGROUNDS (4 UNIQUE ENVIRONMENTS)
+    // =========================================================================
+    function renderSceneBackgroundSVG(bgKey) {
+      if (bgKey === 'quad') {
+        // Scene 1: Sunny Campus Quad with red-brick hall, clock tower, trees, lawn, bench, cork board
+        return `
+          <svg viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full pointer-events-none select-none" aria-hidden="true">
+            <defs>
+              <linearGradient id="quadSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#DDF2FA"/>
+                <stop offset="100%" stop-color="#F7FBFD"/>
+              </linearGradient>
+            </defs>
+            <rect width="1000" height="420" fill="url(#quadSky)"/>
+            <!-- Soft Sun & Clouds -->
+            <circle cx="885" cy="64" r="34" fill="#FDE68A" opacity="0.85"/>
+            <g fill="#FFFFFF" opacity="0.85">
+              <ellipse cx="160" cy="62" rx="48" ry="16"/>
+              <ellipse cx="195" cy="56" rx="34" ry="14"/>
+              <ellipse cx="660" cy="52" rx="52" ry="15"/>
+            </g>
+            <!-- Red-Brick Academic Hall & Clock Tower -->
+            <g opacity="0.9">
+              <rect x="255" y="135" width="490" height="145" fill="#C9735B" stroke="#7C3A28" stroke-width="2"/>
+              <!-- Roof & Pediment -->
+              <polygon points="240,135 500,82 760,135" fill="#4A5D6E" stroke="#243542" stroke-width="2"/>
+              <!-- Clock Tower -->
+              <rect x="462" y="34" width="76" height="90" fill="#D47F67" stroke="#7C3A28" stroke-width="2"/>
+              <polygon points="454,34 500,6 546,34" fill="#374B5A" stroke="#243542" stroke-width="2"/>
+              <circle cx="500" cy="70" r="18" fill="#FAF7F0" stroke="#0E3446" stroke-width="2"/>
+              <line x1="500" y1="70" x2="500" y2="59" stroke="#0E3446" stroke-width="2" stroke-linecap="round"/>
+              <line x1="500" y1="70" x2="509" y2="74" stroke="#0E3446" stroke-width="2" stroke-linecap="round"/>
+              <!-- Windows -->
+              <g fill="#E6F4F9" stroke="#7C3A28" stroke-width="1.6">
+                <rect x="285" y="160" width="28" height="38" rx="3"/>
+                <rect x="335" y="160" width="28" height="38" rx="3"/>
+                <rect x="385" y="160" width="28" height="38" rx="3"/>
+                <rect x="587" y="160" width="28" height="38" rx="3"/>
+                <rect x="637" y="160" width="28" height="38" rx="3"/>
+                <rect x="687" y="160" width="28" height="38" rx="3"/>
+              </g>
+              <!-- Arched Entrance -->
+              <path d="M466 280 V215 A34 34 0 0 1 534 215 V280 Z" fill="#FAF7F0" stroke="#7C3A28" stroke-width="2"/>
+              <path d="M476 280 V220 A24 24 0 0 1 524 220 V280 Z" fill="#3B5B6D"/>
+            </g>
+            <!-- Green Campus Lawn & Walkway -->
+            <rect x="0" y="275" width="1000" height="145" fill="#B7D9A8"/>
+            <path d="M445 275 L555 275 L640 420 L360 420 Z" fill="#E8DFCE" stroke="#CFC4AE" stroke-width="2"/>
+            <!-- Leafy Campus Trees (Left & Right) -->
+            <g>
+              <rect x="62" y="195" width="18" height="90" fill="#7A563E"/>
+              <circle cx="71" cy="158" r="52" fill="#78A86B"/>
+              <circle cx="42" cy="182" r="36" fill="#8EBC7F"/>
+              <circle cx="104" cy="180" r="38" fill="#6B9A5F"/>
+              <rect x="910" y="198" width="18" height="86" fill="#7A563E"/>
+              <circle cx="919" cy="160" r="50" fill="#D98A4E"/>
+              <circle cx="888" cy="184" r="35" fill="#E5A267"/>
+              <circle cx="948" cy="184" r="34" fill="#C4743B"/>
+            </g>
+            <!-- Wooden Campus Bench (Left) -->
+            <g transform="translate(115, 250)" opacity="0.9">
+              <rect x="0" y="10" width="90" height="10" rx="2" fill="#9C6B43" stroke="#5A3921" stroke-width="1.5"/>
+              <rect x="0" y="23" width="90" height="9" rx="2" fill="#B07D52" stroke="#5A3921" stroke-width="1.5"/>
+              <line x1="12" y1="32" x2="12" y2="46" stroke="#3E2A1B" stroke-width="4"/>
+              <line x1="78" y1="32" x2="78" y2="46" stroke="#3E2A1B" stroke-width="4"/>
+            </g>
+            <!-- Cork Bulletin Board with AI Policy & Campus Forum Flyers (Right) -->
+            <g transform="translate(770, 210)">
+              <line x1="18" y1="68" x2="18" y2="96" stroke="#5A3921" stroke-width="5"/>
+              <line x1="92" y1="68" x2="92" y2="96" stroke="#5A3921" stroke-width="5"/>
+              <rect x="4" y="6" width="102" height="64" rx="4" fill="#C69563" stroke="#5A3921" stroke-width="3"/>
+              <rect x="14" y="14" width="38" height="44" rx="2" fill="#FEF3C7" stroke="#0E3446" stroke-width="1"/>
+              <text x="33" y="29" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#0E3446">AI</text>
+              <text x="33" y="39" text-anchor="middle" font-size="7" font-weight="bold" fill="#115E78">POLICY</text>
+              <rect x="58" y="18" width="38" height="40" rx="2" fill="#E0F2FE" stroke="#0E3446" stroke-width="1"/>
+              <text x="77" y="33" text-anchor="middle" font-size="6.8" font-weight="bold" fill="#0E3446">CAMPUS</text>
+              <text x="77" y="43" text-anchor="middle" font-size="6.8" font-weight="bold" fill="#C85A32">FORUM</text>
+            </g>
+            <!-- Subtle foreground white wash so characters pop clearly -->
+            <rect x="0" y="295" width="1000" height="125" fill="#FFFFFF" opacity="0.58"/>
+          </svg>
+        `;
+      }
+
+      if (bgKey === 'lounge') {
+        // Scene 2: Modern Glass-Walled Study Lounge + Viral TikTok/LinkedIn Digital Noticeboard
+        return `
+          <svg viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full pointer-events-none select-none" aria-hidden="true">
+            <rect width="1000" height="420" fill="#F2F6F8"/>
+            <!-- Glass Wall Mullions -->
+            <g stroke="#CBD5E1" stroke-width="3">
+              <line x1="180" y1="0" x2="180" y2="300"/>
+              <line x1="820" y1="0" x2="820" y2="300"/>
+              <line x1="0" y1="300" x2="1000" y2="300" stroke="#94A3B8" stroke-width="2"/>
+            </g>
+            <!-- Left Bookshelf -->
+            <g transform="translate(24, 95)" opacity="0.9">
+              <rect x="0" y="0" width="132" height="195" rx="4" fill="#D6C3A5" stroke="#7C6348" stroke-width="2"/>
+              <line x1="0" y1="50" x2="132" y2="50" stroke="#7C6348" stroke-width="3"/>
+              <line x1="0" y1="105" x2="132" y2="105" stroke="#7C6348" stroke-width="3"/>
+              <line x1="0" y1="158" x2="132" y2="158" stroke="#7C6348" stroke-width="3"/>
+              <rect x="12" y="16" width="14" height="32" fill="#115E78"/>
+              <rect x="30" y="20" width="12" height="28" fill="#C85A32"/>
+              <rect x="46" y="14" width="16" height="34" fill="#2B7A78"/>
+              <rect x="78" y="68" width="14" height="35" fill="#6B3FA0"/>
+              <rect x="96" y="72" width="14" height="31" fill="#D99B26"/>
+            </g>
+            <!-- Center Glowing Digital Hallway Noticeboard (Viral Career Anxiety) -->
+            <g transform="translate(215, 22)">
+              <rect x="0" y="0" width="570" height="122" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="5"/>
+              <rect x="10" y="10" width="340" height="102" rx="6" fill="#1E293B"/>
+              <rect x="20" y="20" width="76" height="18" rx="9" fill="#EF4444"/>
+              <text x="58" y="32" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#FFFFFF">VIRAL FEED</text>
+              <text x="22" y="60" font-size="13" font-weight="bold" fill="#FDE047">"AI WON'T REPLACE YOU —</text>
+              <text x="22" y="79" font-size="13" font-weight="bold" fill="#FFFFFF">SOMEONE USING 10 AI TOOLS WILL!"</text>
+              <text x="22" y="100" font-size="9.5" fill="#94A3B8">1.4M views · #CareerPanic #TechHype</text>
+              <!-- Right Card on Screen -->
+              <rect x="362" y="10" width="198" height="102" rx="6" fill="#312E81"/>
+              <text x="461" y="42" text-anchor="middle" font-size="13" font-weight="bold" fill="#FCA5A5">DEGREE =</text>
+              <text x="461" y="64" text-anchor="middle" font-size="15" font-weight="bold" fill="#FFFFFF">OBSOLETE?</text>
+              <rect x="394" y="78" width="134" height="20" rx="10" fill="#F59E0B"/>
+              <text x="461" y="91" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0F172A">99+ TRENDING POSTS</text>
+            </g>
+            <!-- Right Potted Plant & Study Table -->
+            <g transform="translate(860, 175)">
+              <path d="M40 70 C20 35, 10 15, 35 10 C42 35, 45 55, 48 70 Z" fill="#4D8B55"/>
+              <path d="M52 70 C65 25, 92 15, 84 42 C76 58, 64 65, 58 70 Z" fill="#3B7A47"/>
+              <path d="M46 70 C44 25, 55 0, 62 28 C58 48, 54 60, 52 70 Z" fill="#63A36B"/>
+              <polygon points="28,70 72,70 64,115 36,115" fill="#C87A53" stroke="#7C4326" stroke-width="2"/>
+            </g>
+            <!-- Lounge Floor -->
+            <rect x="0" y="300" width="1000" height="120" fill="#E6EEF2"/>
+            <rect x="0" y="300" width="1000" height="120" fill="#FFFFFF" opacity="0.55"/>
+          </svg>
+        `;
+      }
+
+      if (bgKey === 'auditorium') {
+        // Scene 3: Student Union Auditorium Debate Stage
+        return `
+          <svg viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full pointer-events-none select-none" aria-hidden="true">
+            <rect width="1000" height="420" fill="#1C2E3D"/>
+            <!-- Warm Stage Spotlights -->
+            <polygon points="180,0 70,420 320,420" fill="#FEF3C7" opacity="0.09"/>
+            <polygon points="500,0 350,420 650,420" fill="#FEF3C7" opacity="0.11"/>
+            <polygon points="820,0 680,420 930,420" fill="#FEF3C7" opacity="0.09"/>
+            <!-- Overhead Stage Banner -->
+            <rect x="130" y="12" width="740" height="36" rx="6" fill="#0E3446" stroke="#F59E0B" stroke-width="2"/>
+            <text x="500" y="35" text-anchor="middle" font-size="14" font-weight="bold" letter-spacing="1.5" fill="#FEF3C7">
+              STUDENT FORUM: AI IN COLLEGE — TOOL OR THREAT?
+            </text>
+            <!-- Wide Projector Screen Behind Panel -->
+            <rect x="175" y="60" width="650" height="120" rx="6" fill="#F8FAFC" stroke="#64748B" stroke-width="3"/>
+            <line x1="500" y1="72" x2="500" y2="168" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 4"/>
+            <!-- Left Side of Projector -->
+            <text x="338" y="88" text-anchor="middle" font-size="12" font-weight="bold" fill="#115E78">PRODUCTIVITY STUDIES</text>
+            <rect x="245" y="125" width="28" height="34" fill="#38BDF8"/>
+            <rect x="285" y="108" width="28" height="51" fill="#0284C7"/>
+            <rect x="325" y="98" width="28" height="61" fill="#115E78"/>
+            <text x="398" y="135" font-size="11" font-weight="bold" fill="#0F172A">+Speed</text>
+            <!-- Right Side of Projector -->
+            <text x="662" y="88" text-anchor="middle" font-size="12" font-weight="bold" fill="#C85A32">RETENTION DROP</text>
+            <polyline points="560,104 615,116 665,134 720,152" fill="none" stroke="#C85A32" stroke-width="3.5" stroke-linecap="round"/>
+            <rect x="572" y="146" width="180" height="22" rx="11" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+            <text x="662" y="160" text-anchor="middle" font-size="10" font-weight="bold" fill="#92400E">MOTIVATED REASONING</text>
+            <!-- Draped Panel Table & Microphones at Bottom -->
+            <rect x="0" y="328" width="1000" height="92" fill="#0E3446"/>
+            <rect x="0" y="328" width="1000" height="10" fill="#F59E0B" opacity="0.7"/>
+            <!-- Light stage wash behind characters -->
+            <rect x="0" y="195" width="1000" height="133" fill="#FFFFFF" opacity="0.88"/>
+          </svg>
+        `;
+      }
+
+      // Scene 4: Cozy Golden-Hour Campus Coffee Shop
+      return `
+        <svg viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full pointer-events-none select-none" aria-hidden="true">
+          <defs>
+            <linearGradient id="sunsetSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FDE68A"/>
+              <stop offset="55%" stop-color="#FDBA74"/>
+              <stop offset="100%" stop-color="#FED7AA"/>
+            </linearGradient>
+          </defs>
+          <!-- Warm Exposed Brick Interior Wall -->
+          <rect width="1000" height="420" fill="#EFE4D6"/>
+          <g fill="#D8B89C" opacity="0.45">
+            <rect x="20" y="40" width="46" height="16" rx="2"/>
+            <rect x="74" y="40" width="46" height="16" rx="2"/>
+            <rect x="44" y="62" width="46" height="16" rx="2"/>
+            <rect x="860" y="44" width="46" height="16" rx="2"/>
+            <rect x="914" y="44" width="46" height="16" rx="2"/>
+            <rect x="886" y="66" width="46" height="16" rx="2"/>
+          </g>
+          <!-- Large Café Window Looking Out at Sunset Trees -->
+          <g transform="translate(150, 28)">
+            <rect x="0" y="0" width="430" height="170" rx="6" fill="url(#sunsetSky)" stroke="#5C4033" stroke-width="5"/>
+            <circle cx="345" cy="65" r="28" fill="#FEF08A" opacity="0.9"/>
+            <circle cx="90" cy="140" r="46" fill="#6E8B5E" opacity="0.85"/>
+            <circle cx="150" cy="150" r="38" fill="#5B784C" opacity="0.85"/>
+            <circle cx="370" cy="148" r="44" fill="#6E8B5E" opacity="0.8"/>
+            <line x1="215" y1="0" x2="215" y2="170" stroke="#5C4033" stroke-width="4"/>
+          </g>
+          <!-- Chalkboard Café Menu (Right) -->
+          <g transform="translate(625, 32)">
+            <rect x="0" y="0" width="220" height="118" rx="6" fill="#1F2937" stroke="#784E32" stroke-width="5"/>
+            <text x="110" y="28" text-anchor="middle" font-size="13" font-weight="bold" fill="#FDE68A">CAMPUS CAFÉ</text>
+            <line x1="26" y1="36" x2="194" y2="36" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="110" y="58" text-anchor="middle" font-size="11.5" fill="#F9FAFB">Espresso · Matcha · Chai</text>
+            <text x="110" y="80" text-anchor="middle" font-size="10.5" fill="#D1D5DB">Study Table · Free Wi-Fi</text>
+            <text x="110" y="102" text-anchor="middle" font-size="10" fill="#FDBA74">★ Golden Hour Specials ★</text>
+          </g>
+          <!-- Hanging Edison Pendant Lights -->
+          <g stroke="#3E2A1B" stroke-width="2">
+            <line x1="260" y1="0" x2="260" y2="38"/>
+            <circle cx="260" cy="46" r="10" fill="#FDE047" stroke="#D97706"/>
+            <line x1="510" y1="0" x2="510" y2="38"/>
+            <circle cx="510" cy="46" r="10" fill="#FDE047" stroke="#D97706"/>
+            <line x1="740" y1="0" x2="740" y2="38"/>
+            <circle cx="740" cy="46" r="10" fill="#FDE047" stroke="#D97706"/>
+          </g>
+          <!-- Foreground Cozy Light Wash + Wooden Café Table Strip -->
+          <rect x="0" y="210" width="1000" height="210" fill="#FFFDF9" opacity="0.72"/>
+          <rect x="0" y="388" width="1000" height="32" fill="#B07D52" opacity="0.35"/>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 3. EXPRESSIVE CHARACTER PORTRAIT GENERATOR (Matches User Mockup + 5 Emotions)
+    // =========================================================================
+    function getEmotionSVGParts(emotion) {
+      if (emotion === 'concerned') {
+        return {
+          brows: `
+            <path d="M47 47 Q52 43 57 46" stroke="#1E2430" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M73 46 Q78 43 83 47" stroke="#1E2430" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          `,
+          eyes: `
+            <circle cx="52" cy="54" r="3" fill="#1E2430"/>
+            <circle cx="53" cy="53" r="1" fill="#FFF"/>
+            <circle cx="78" cy="54" r="3" fill="#1E2430"/>
+            <circle cx="79" cy="53" r="1" fill="#FFF"/>
+          `,
+          mouth: `<path d="M58 69 Q65 65 72 69" stroke="#1E2430" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+          icon: `
+            <g transform="translate(96, 12)">
+              <path d="M7 2 C10 8, 13 11, 13 15 A6.5 6.5 0 1 1 0 15 C0 11, 3 8, 7 2 Z" fill="#60A5FA" stroke="#0E3446" stroke-width="1.8"/>
+              <path d="M17 14 Q21 10 25 14 Q29 18 33 14" stroke="#64748B" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </g>
+          `
+        };
+      }
+      if (emotion === 'skeptical') {
+        return {
+          brows: `
+            <path d="M46 47 Q52 46 58 47" stroke="#1E2430" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M72 46 Q78 39 85 44" stroke="#1E2430" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          `,
+          eyes: `
+            <ellipse cx="53" cy="54" rx="3" ry="2.2" fill="#1E2430"/>
+            <ellipse cx="79" cy="54" rx="3" ry="2.2" fill="#1E2430"/>
+            <line x1="47" y1="51.5" x2="58" y2="51.5" stroke="#1E2430" stroke-width="2"/>
+            <line x1="73" y1="51.5" x2="84" y2="51.5" stroke="#1E2430" stroke-width="2"/>
+          `,
+          mouth: `<path d="M58 68 Q65 66 72 65" stroke="#1E2430" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+          icon: `
+            <g transform="translate(96, 8)">
+              <text x="0" y="20" font-family="Patrick Hand, cursive" font-size="24" font-weight="bold" fill="#C85A32" stroke="#0E3446" stroke-width="0.6">?!</text>
+            </g>
+          `
+        };
+      }
+      if (emotion === 'stressed') {
+        return {
+          brows: `
+            <path d="M45 45 Q52 40 58 46" stroke="#1E2430" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M72 46 Q78 40 85 45" stroke="#1E2430" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          `,
+          eyes: `
+            <circle cx="52" cy="54" r="4.4" fill="#FFF" stroke="#1E2430" stroke-width="2"/>
+            <circle cx="52" cy="54" r="1.9" fill="#1E2430"/>
+            <circle cx="78" cy="54" r="4.4" fill="#FFF" stroke="#1E2430" stroke-width="2"/>
+            <circle cx="78" cy="54" r="1.9" fill="#1E2430"/>
+          `,
+          mouth: `<path d="M56 68 Q60 65 65 68 Q70 71 74 67" stroke="#1E2430" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+          icon: `
+            <g transform="translate(92, 6)">
+              <rect x="4" y="2" width="24" height="16" rx="4" fill="#EF4444" stroke="#0E3446" stroke-width="1.6"/>
+              <text x="16" y="13" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#FFF">99+</text>
+              <path d="M3 22 C5 26, 7 28, 7 30 A3 3 0 1 1 1 30 C1 28, 2 26, 3 22 Z" fill="#60A5FA" stroke="#0E3446" stroke-width="1.3"/>
+            </g>
+          `
+        };
+      }
+      if (emotion === 'optimistic') {
+        return {
+          brows: `
+            <path d="M46 44 Q52 39 58 44" stroke="#1E2430" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M72 44 Q78 39 84 44" stroke="#1E2430" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          `,
+          eyes: `
+            <circle cx="52" cy="53" r="3.3" fill="#1E2430"/>
+            <circle cx="53.2" cy="51.8" r="1.1" fill="#FFF"/>
+            <circle cx="78" cy="53" r="3.3" fill="#1E2430"/>
+            <circle cx="79.2" cy="51.8" r="1.1" fill="#FFF"/>
+          `,
+          mouth: `<path d="M56 65 Q65 75 74 65" stroke="#1E2430" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+          icon: `
+            <g transform="translate(95, 8)" fill="#F59E0B" stroke="#0E3446" stroke-width="1.3">
+              <path d="M10 0 L12.5 7 L20 9.5 L12.5 12 L10 19 L7.5 12 L0 9.5 L7.5 7 Z"/>
+            </g>
+          `
+        };
+      }
+      // thoughtful (default)
+      return {
+        brows: `
+          <path d="M46 46 Q52 43 58 46" stroke="#1E2430" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+          <path d="M72 46 Q78 43 84 46" stroke="#1E2430" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+        `,
+        eyes: `
+          <circle cx="53" cy="53" r="2.9" fill="#1E2430"/>
+          <circle cx="54" cy="52" r="1" fill="#FFF"/>
+          <circle cx="79" cy="53" r="2.9" fill="#1E2430"/>
+          <circle cx="80" cy="52" r="1" fill="#FFF"/>
+        `,
+        mouth: `<path d="M59 67 Q65 70 71 66.5" stroke="#1E2430" stroke-width="2.3" fill="none" stroke-linecap="round"/>`,
+        icon: `
+          <g transform="translate(92, 10)">
+            <ellipse cx="14" cy="11" rx="13" ry="8" fill="#FFFFFF" stroke="#0E3446" stroke-width="1.8" stroke-dasharray="3 2"/>
+            <circle cx="9" cy="11" r="1.5" fill="#0E3446"/>
+            <circle cx="14" cy="11" r="1.5" fill="#0E3446"/>
+            <circle cx="19" cy="11" r="1.5" fill="#0E3446"/>
+          </g>
+        `
+      };
+    }
+
+    function renderCharacterAvatar(charId, emotion = 'thoughtful', sizeClass = 'w-28 h-28 sm:w-32 sm:h-32') {
+      const char = CHARACTERS[charId];
+      // If user uploaded custom Open Peeps PNG/SVG, display it cleanly
+      if (state.customArtURLs[charId]) {
+        return `
+          <div class="relative ${sizeClass} flex items-center justify-center">
+            <div class="speaking-ring opacity-0 transition-all duration-300 absolute inset-0 rounded-full border-4 border-amberGlow bg-amberSoft/40"></div>
+            <img src="${state.customArtURLs[charId]}" alt="${char.name}" class="relative z-10 w-full h-full object-contain rounded-full drop-shadow-sm" />
+          </div>
+        `;
+      }
+
+      const expr = getEmotionSVGParts(emotion);
+      let backHair = '', outfit = '', frontHair = '', accessories = '', skin = '#F3C9A6';
+
+      if (charId === 'cecilia') {
+        skin = '#F3C9A6';
+        backHair = `<path d="M29 52 C24 20, 106 20, 101 52 C106 68, 98 84, 102 96 C92 100, 84 95, 82 88 L48 88 C46 95, 38 100, 28 96 C32 84, 24 68, 29 52 Z" fill="#3B2314" stroke="#1E2430" stroke-width="2.6"/>`;
+        outfit = `
+          <path d="M20 124 C22 94, 38 86, 65 86 C92 86, 108 94, 110 124 Z" fill="#FFFFFF" stroke="#1E2430" stroke-width="2.6"/>
+          <path d="M18 124 C20 93, 35 86, 52 86 L55 124 Z" fill="#2B7A78" stroke="#1E2430" stroke-width="2.6"/>
+          <path d="M112 124 C110 93, 95 86, 78 86 L75 124 Z" fill="#2B7A78" stroke="#1E2430" stroke-width="2.6"/>
+          <rect x="82" y="99" width="23" height="23" rx="3" fill="#FEF3C7" stroke="#1E2430" stroke-width="2.1" transform="rotate(-5 93 110)"/>
+          <path d="M89 109 C89 106, 93 106, 93 109 C93 106, 97 106, 97 109 C97 113, 93 115, 93 115 C93 115, 89 113, 89 109 Z" fill="#2B7A78"/>
+        `;
+        frontHair = `<path d="M36 47 C40 24, 90 24, 94 47 C84 36, 66 34, 50 42 C43 45, 39 47, 36 47 Z" fill="#3B2314" stroke="#1E2430" stroke-width="2.4"/>`;
+      } else if (charId === 'kaleena') {
+        skin = '#E8B792';
+        backHair = `<path d="M30 50 C28 18, 102 18, 100 50 L104 86 C98 92, 88 90, 84 82 L46 82 C42 90, 32 92, 26 86 Z" fill="#1F1A24" stroke="#1E2430" stroke-width="2.6"/>`;
+        outfit = `
+          <path d="M20 124 C22 94, 38 86, 65 86 C92 86, 108 94, 110 124 Z" fill="#FFFFFF" stroke="#1E2430" stroke-width="2.6"/>
+          <path d="M18 124 C20 93, 35 86, 51 86 L57 124 Z" fill="#C85A32" stroke="#1E2430" stroke-width="2.6"/>
+          <path d="M112 124 C110 93, 95 86, 79 86 L73 124 Z" fill="#C85A32" stroke="#1E2430" stroke-width="2.6"/>
+          <rect x="86" y="95" width="18" height="26" rx="3.5" fill="#1E2430" stroke="#1E2430" stroke-width="2"/>
+          <rect x="88.5" y="98.5" width="13" height="18" rx="1.5" fill="#FEF3C7"/>
+          <circle cx="95" cy="106" r="3.4" fill="#2B7A78"/>
+        `;
+        frontHair = `
+          <path d="M36 46 C40 23, 90 23, 94 46 C84 36, 72 34, 65 34 C58 34, 46 36, 36 46 Z" fill="#1F1A24" stroke="#1E2430" stroke-width="2.4"/>
+          <rect x="78" y="34" width="9" height="3.5" rx="1.5" fill="#F59E0B" stroke="#1E2430" stroke-width="1.3" transform="rotate(18 82 36)"/>
+        `;
+        accessories = `
+          <circle cx="35" cy="65" r="4.6" fill="none" stroke="#F59E0B" stroke-width="2.3"/>
+          <circle cx="95" cy="65" r="4.6" fill="none" stroke="#F59E0B" stroke-width="2.3"/>
+        `;
+      } else if (charId === 'thy') {
+        skin = '#F5CEA8';
+        backHair = `<path d="M31 52 C29 22, 101 22, 99 52 L101 80 C95 84, 86 83, 82 78 L48 78 C44 83, 35 84, 29 80 Z" fill="#18202C" stroke="#1E2430" stroke-width="2.6"/>`;
+        outfit = `
+          <path d="M18 124 C20 92, 36 85, 65 85 C94 85, 110 92, 112 124 Z" fill="#2D5DA1" stroke="#1E2430" stroke-width="2.6"/>
+          <path d="M47 86 Q65 98 83 86" fill="#23487E" stroke="#1E2430" stroke-width="2.2"/>
+          <line x1="56" y1="93" x2="54" y2="108" stroke="#E0F2FE" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="74" y1="93" x2="76" y2="108" stroke="#E0F2FE" stroke-width="2.2" stroke-linecap="round"/>
+          <text x="65" y="119" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="bold" fill="#FEF3C7">&lt;/&gt;</text>
+        `;
+        frontHair = `<path d="M36 46 C42 25, 88 25, 94 46 C84 37, 74 35, 62 39 C52 35, 42 38, 36 46 Z" fill="#18202C" stroke="#1E2430" stroke-width="2.4"/>`;
+      } else {
+        // Neftali
+        skin = '#DDA476';
+        outfit = `
+          <path d="M20 124 C22 94, 38 86, 65 86 C92 86, 108 94, 110 124 Z" fill="#FFFFFF" stroke="#1E2430" stroke-width="2.6"/>
+          <path d="M18 124 C20 92, 35 85, 52 85 L53 124 Z" fill="#6B3FA0" stroke="#1E2430" stroke-width="2.6"/>
+          <path d="M112 124 C110 92, 95 85, 78 85 L77 124 Z" fill="#6B3FA0" stroke="#1E2430" stroke-width="2.6"/>
+          <path d="M51 86 L65 108 L79 86" fill="none" stroke="#F59E0B" stroke-width="3.2"/>
+          <circle cx="65" cy="112" r="5.5" fill="#FAF7F0" stroke="#1E2430" stroke-width="2"/>
+          <path d="M65 109.5 V114.5 M62.5 112 H67.5" stroke="#6B3FA0" stroke-width="1.9" stroke-linecap="round"/>
+        `;
+        frontHair = `<path d="M35 46 C32 32, 42 20, 53 23 C59 17, 71 17, 77 23 C88 20, 98 32, 95 46 C87 37, 76 35, 65 36 C54 35, 43 37, 35 46 Z" fill="#211A16" stroke="#1E2430" stroke-width="2.5"/>`;
+        accessories = `
+          <circle cx="36" cy="57" r="5" fill="${skin}" stroke="#1E2430" stroke-width="2.2"/>
+          <circle cx="94" cy="57" r="5" fill="${skin}" stroke="#1E2430" stroke-width="2.2"/>
+        `;
+      }
+
+      return `
+        <div class="relative ${sizeClass} flex items-center justify-center">
+          <div class="speaking-ring opacity-0 transition-all duration-300 absolute inset-0 rounded-full border-4 border-amberGlow bg-amberSoft/35"></div>
+          <svg viewBox="0 0 130 128" class="relative z-10 w-full h-full overflow-visible" role="img" aria-label="${char.name} (${emotion})">
+            <circle cx="65" cy="68" r="52" fill="${char.aura}" />
+            ${backHair}
+            ${outfit}
+            <rect x="57" y="75" width="16" height="15" rx="6" fill="${skin}" stroke="#1E2430" stroke-width="2.4"/>
+            ${accessories}
+            <rect x="38" y="29" width="54" height="53" rx="24" fill="${skin}" stroke="#1E2430" stroke-width="2.6"/>
+            ${frontHair}
+            ${expr.brows}
+            ${expr.eyes}
+            <path d="M65 56 L63 61.5 L66.5 62" stroke="#1E2430" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+            <ellipse cx="46" cy="61" rx="4.2" ry="2.2" fill="#E11D48" opacity="0.2"/>
+            <ellipse cx="84" cy="61" rx="4.2" ry="2.2" fill="#E11D48" opacity="0.2"/>
+            ${expr.mouth}
+            ${expr.icon}
+          </svg>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 4. STATE & ZERO-OVERLAP AUDIO ENGINE
+    // =========================================================================
+    const state = {
+      currentPage: 0,
+      isFlipping: false,
+      activeSpeakerCharId: null,   // Selected speaker in current scene for Transcription bar
+      playingBubbleId: null,       // Currently playing audio bubbleId
+      hideTranscriptText: false,   // Hide/Show toggle inside Transcription bar
+      heardBubbles: new Set(),
+      customArtURLs: {},           // { cecilia: url, ... }
+      customAudioURLs: {},         // { scene1_cecilia: url, ... }
+      activeAudioEl: null,
+      autoPlaying: false,
+      autoQueue: [],
+      voices: [],
+      quizAnswers: {}
+    };
+
+    function loadVoices() {
+      if ('speechSynthesis' in window) state.voices = window.speechSynthesis.getVoices();
+    }
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-box');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    function getAllBubbleEntries() {
+      const list = [];
+      PAGES.filter(p => p.type === 'scene').forEach(p => {
+        CHAR_ORDER.forEach(cId => {
+          list.push({ pageId: p.id, pageTitle: p.pill, charId: cId, ...p.lines[cId] });
+        });
+      });
+      return list;
+    }
+
+    function stopAllAudio(clearQueue = true) {
+      if (state.activeAudioEl) {
+        state.activeAudioEl.pause();
+        state.activeAudioEl.currentTime = 0;
+        state.activeAudioEl = null;
+      }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (clearQueue) {
+        state.autoPlaying = false;
+        state.autoQueue = [];
+        updatePlaySceneBtn();
+      }
+      state.playingBubbleId = null;
+      updateActiveVisuals();
+    }
+
+    function updatePlaySceneBtn() {
+      const btn = document.getElementById('play-scene-btn');
+      const lbl = document.getElementById('play-scene-label');
+      const ico = document.getElementById('play-scene-icon');
+      if (state.autoPlaying) {
+        btn.classList.remove('bg-amberGlow', 'hover:bg-amber-600', 'text-ink');
+        btn.classList.add('bg-rose-700', 'hover:bg-rose-800', 'text-white');
+        lbl.textContent = 'Stop Audio';
+        ico.innerHTML = '<rect x="5" y="5" width="10" height="10" rx="1.5"/>';
+      } else {
+        btn.classList.remove('bg-rose-700', 'hover:bg-rose-800', 'text-white');
+        btn.classList.add('bg-amberGlow', 'hover:bg-amber-600', 'text-ink');
+        lbl.textContent = 'Play Scene';
+        ico.innerHTML = '<path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>';
+      }
+    }
+
+    function markHeard(bubbleId) {
+      state.heardBubbles.add(bubbleId);
+      document.getElementById('heard-counter').textContent = `${state.heardBubbles.size} / 16 Heard`;
+    }
+
+    function onAudioFinished(bubbleId) {
+      if (state.playingBubbleId === bubbleId) {
+        state.playingBubbleId = null;
+        updateActiveVisuals();
+      }
+      if (state.autoPlaying && state.autoQueue.length > 0) {
+        const nextCharId = state.autoQueue.shift();
+        setTimeout(() => triggerCharacterSpeech(state.currentPage, nextCharId, true), 450);
+      } else if (state.autoPlaying) {
+        state.autoPlaying = false;
+        updatePlaySceneBtn();
+      }
+    }
+
+    function speakWithTTS(charId, text, bubbleId) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Browser speech preview unavailable. Read the Transcription bar below.');
+        onAudioFinished(bubbleId);
+        return;
+      }
+      const c = CHARACTERS[charId];
+      const u = new SpeechSynthesisUtterance(text);
+      u.pitch = c.voice.pitch;
+      u.rate = c.voice.rate;
+      const en = state.voices.filter(v => v.lang && v.lang.startsWith('en'));
+      if (en.length) {
+        const idxMap = { cecilia: 0, kaleena: 1, thy: 2, neftali: 3 };
+        u.voice = en[idxMap[charId] % en.length];
+      }
+      u.onend = () => onAudioFinished(bubbleId);
+      u.onerror = () => onAudioFinished(bubbleId);
+      window.speechSynthesis.speak(u);
+    }
+
+    function triggerCharacterSpeech(pageId, charId, fromQueue = false) {
+      const page = PAGES[pageId];
+      if (!page || page.type !== 'scene') return;
+      const line = page.lines[charId];
+
+      // Clicking the currently playing bubble stops playback
+      if (state.playingBubbleId === line.bubbleId && !fromQueue) {
+        stopAllAudio(true);
+        return;
+      }
+
+      stopAllAudio(!fromQueue);
+      state.activeSpeakerCharId = charId;
+      state.playingBubbleId = line.bubbleId;
+      markHeard(line.bubbleId);
+      renderTranscriptionBar(page);
+      updateActiveVisuals();
+
+      // 1. Custom uploaded audio
+      if (state.customAudioURLs[line.bubbleId]) {
+        const a = new Audio(state.customAudioURLs[line.bubbleId]);
+        state.activeAudioEl = a;
+        a.onended = () => onAudioFinished(line.bubbleId);
+        a.onerror = () => speakWithTTS(charId, line.text, line.bubbleId);
+        a.play().catch(() => speakWithTTS(charId, line.text, line.bubbleId));
+        return;
+      }
+
+      // 2. Local ./audio/sceneX_character.mp3 -> 3. TTS fallback
+      const a = new Audio(`./audio/${line.bubbleId}.mp3`);
+      state.activeAudioEl = a;
+      let fellBack = false;
+      const fallback = () => {
+        if (fellBack || state.playingBubbleId !== line.bubbleId) return;
+        fellBack = true;
+        state.activeAudioEl = null;
+        speakWithTTS(charId, line.text, line.bubbleId);
+      };
+      a.onended = () => onAudioFinished(line.bubbleId);
+      a.onerror = fallback;
+      a.play().catch(fallback);
+    }
+
+    function updateActiveVisuals() {
+      const page = PAGES[state.currentPage];
+      if (!page || page.type !== 'scene') return;
+      CHAR_ORDER.forEach(cId => {
+        const line = page.lines[cId];
+        const isPlaying = state.playingBubbleId === line.bubbleId;
+        const isHeard = state.heardBubbles.has(line.bubbleId);
+        const btn = document.getElementById(`oval-${line.bubbleId}`);
+        const wrap = document.getElementById(`char-wrap-${line.bubbleId}`);
+        const eq = document.getElementById(`eq-${line.bubbleId}`);
+        const sub = document.getElementById(`sub-${line.bubbleId}`);
+        const chk = document.getElementById(`chk-${line.bubbleId}`);
+        if (btn) btn.classList.toggle('oval-bubble-active', isPlaying);
+        if (wrap) wrap.classList.toggle('char-speaking', isPlaying);
+        if (eq) eq.classList.toggle('eq-active', isPlaying);
+        if (sub) sub.textContent = isPlaying ? 'Speaking...' : 'Click to hear';
+        if (chk) chk.classList.toggle('hidden', !isHeard);
+      });
+    }
+
+    // =========================================================================
+    // 5. PAGE RENDERING (SCENE WIREFRAME + STUDY GUIDE)
+    // =========================================================================
+    function renderTranscriptionBar(page) {
+      const bar = document.getElementById('transcription-bar-inner');
+      if (!bar) return;
+
+      if (!state.activeSpeakerCharId) {
+        bar.innerHTML = `
+          <div class="text-center py-2">
+            <div class="text-xl sm:text-2xl font-bold tracking-wide text-white">Transcription</div>
+            <p class="text-xs sm:text-sm text-sky-100/85 mt-1">Click any character's speech bubble above to listen and view their transcript.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const cId = state.activeSpeakerCharId;
+      const char = CHARACTERS[cId];
+      const line = page.lines[cId];
+      const nextIdx = (CHAR_ORDER.indexOf(cId) + 1) % CHAR_ORDER.length;
+      const nextChar = CHARACTERS[CHAR_ORDER[nextIdx]];
+
+      bar.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-white/20">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-amberGlow text-ink font-extrabold text-xs">${char.name}</span>
+            <span class="text-xs font-semibold text-sky-100">${char.major}</span>
+            <span class="px-2 py-0.5 rounded-full bg-white/15 text-white text-[11px] font-semibold capitalize">${line.emotion}</span>
+            <span class="px-2 py-0.5 rounded-full bg-white/10 text-sky-100 text-[11px]">${char.stance}</span>
+            ${line.isDraft ? `<span class="px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 text-[10px] font-bold">Editable Draft</span>` : ''}
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="toggleTranscriptVisibility()"
+                    class="px-2.5 py-1 rounded-md bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition">
+              ${state.hideTranscriptText ? 'Show Text' : 'Hide Text'}
+            </button>
+            <button type="button" onclick="triggerCharacterSpeech(${page.id}, '${nextChar.id}')"
+                    class="px-3 py-1 rounded-md bg-amberGlow hover:bg-amber-400 text-ink text-xs font-extrabold transition">
+              Next Speaker: ${nextChar.name} →
+            </button>
+          </div>
+        </div>
+        <div class="${state.hideTranscriptText ? 'hidden' : ''} mt-3 text-sm sm:text-[15px] leading-relaxed text-white font-normal max-h-40 overflow-y-auto pr-1">
+          “${line.text}”
+        </div>
+      `;
+    }
+
+    function toggleTranscriptVisibility() {
+      state.hideTranscriptText = !state.hideTranscriptText;
+      const page = PAGES[state.currentPage];
+      if (page && page.type === 'scene') renderTranscriptionBar(page);
+    }
+
+    function renderScenePage(page) {
+      const charactersRow = CHAR_ORDER.map(cId => {
+        const char = CHARACTERS[cId];
+        const line = page.lines[cId];
+        const isHeard = state.heardBubbles.has(line.bubbleId);
+
+        return `
+          <div class="flex flex-col items-center justify-end">
+            <!-- Floating Dark-Teal Oval Speech Bubble -->
+            <button id="oval-${line.bubbleId}" type="button"
+                    onclick="triggerCharacterSpeech(${page.id}, '${cId}')"
+                    class="oval-bubble-btn px-4 py-2 mb-3.5 min-w-[132px] sm:min-w-[146px] text-center cursor-pointer focus:outline-none">
+              <div class="flex items-center justify-center gap-1.5 text-xs sm:text-sm font-extrabold leading-tight">
+                <span>${char.name} ▶</span>
+                <span id="chk-${line.bubbleId}" class="${isHeard ? '' : 'hidden'} text-amberGlow text-xs" title="Heard">✓</span>
+              </div>
+              <div class="flex items-center justify-center gap-1.5 mt-0.5">
+                <span id="sub-${line.bubbleId}" class="text-[11px] font-medium text-sky-100">Click to hear</span>
+                <span id="eq-${line.bubbleId}" class="inline-flex items-end gap-0.5 h-3.5">
+                  <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+                </span>
+              </div>
+            </button>
+
+            <!-- Character Portrait -->
+            <div id="char-wrap-${line.bubbleId}" class="transition-transform">
+              ${renderCharacterAvatar(cId, line.emotion)}
+            </div>
+
+            <!-- Dynamic Emotion Label (Always Left-to-Right, Never Mirrored) -->
+            <div class="mt-1 px-2.5 py-0.5 rounded-full bg-white/90 border border-ink/15 shadow-sm text-center">
+              <span class="font-comic text-sm sm:text-base font-bold text-ink capitalize">${line.emotion}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <!-- Textbook Running Header -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-4 border-b-2 border-ink/15">
+          <div>
+            <div class="text-[10px] font-bold tracking-[0.18em] text-tealDark uppercase">STCM 250 · UNIT 1 · PAGE ${page.pageNum}</div>
+            <h2 class="font-serif font-bold text-base sm:text-lg text-ink">${page.title}</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-paperEdge border border-ink/15 text-xs font-semibold text-ink/80">
+            📍 ${page.location}
+          </span>
+        </div>
+
+        <!-- 1. TOP BOX: WIDE ROUNDED DESCRIPTIVE SCENE PANEL -->
+        <div class="scene-panel-box min-h-[340px] sm:min-h-[370px] flex flex-col justify-end">
+          ${renderSceneBackgroundSVG(page.bgKey)}
+          <div class="relative z-10 w-full px-3 sm:px-6 pt-16 sm:pt-20 pb-4 grid grid-cols-2 md:grid-cols-4 gap-y-6 gap-x-3 items-end">
+            ${charactersRow}
+          </div>
+        </div>
+
+        <!-- 2. BOTTOM BOX: DEDICATED FULL-WIDTH DARK-TEAL TRANSCRIPTION BAR -->
+        <div class="transcription-bar mt-4">
+          <div id="transcription-bar-inner"></div>
+        </div>
+
+        <!-- 3. CLICKABLE STCM 250 CONCEPT NOTE PILL -->
+        <div class="mt-3.5">
+          <button type="button" onclick="document.getElementById('concept-box-${page.id}').classList.toggle('hidden')"
+                  class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amberSoft hover:bg-amber-200 border border-amberGlow/50 text-xs font-bold text-ink transition">
+            <span>★ STCM 250 Concept Note: ${page.concept.title}</span>
+            <span>▾</span>
+          </button>
+          <div id="concept-box-${page.id}" class="hidden mt-2 p-3.5 rounded-xl bg-white border border-ink/20 text-xs sm:text-sm text-ink leading-relaxed shadow-sm">
+            <p>${page.concept.body}</p>
+            <div class="mt-1.5 text-xs font-bold text-tealDark">Course Connection: ${page.concept.citation}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStudyGuidePage() {
+      const glossaryHTML = GLOSSARY.map((item, i) => `
+        <div class="bg-white rounded-xl border border-ink/20 p-3.5 shadow-sm">
+          <div class="font-serif font-bold text-xs sm:text-sm text-ink">${i + 1}. ${item.term}</div>
+          <p class="text-xs text-slate-700 mt-1 leading-relaxed">${item.def}</p>
+          <div class="text-[11px] font-bold text-tealDark mt-1.5">${item.cite}</div>
+        </div>
+      `).join('');
+
+      const quizHTML = BIAS_SCENARIOS.map(q => {
+        const chosen = state.quizAnswers[q.id];
+        const btns = q.choices.map((ch, idx) => `
+          <button type="button" onclick="selectQuizOption('${q.id}', ${idx})"
+                  class="w-full text-left px-3 py-2 rounded-lg border text-xs transition ${chosen === idx ? 'bg-tealDark text-white border-tealBorder font-semibold' : 'bg-paper hover:bg-amberSoft/60 border-ink/20 text-ink'}">
+            ${ch.text}
+          </button>
+        `).join('');
+
+        const fb = chosen !== undefined ? `
+          <div class="mt-2 p-2.5 rounded-lg bg-amberSoft/85 border border-amberGlow/50 text-xs text-ink leading-relaxed">
+            <strong class="text-tealBorder">${q.choices[chosen].concept}:</strong> ${q.choices[chosen].feedback}
+          </div>
+        ` : '';
+
+        return `
+          <div class="bg-white rounded-xl border border-ink/20 p-3.5 shadow-sm">
+            <div class="font-bold text-xs sm:text-sm text-ink mb-2">${q.prompt}</div>
+            <div class="space-y-1.5">${btns}</div>
+            ${fb}
+          </div>
+        `;
+      }).join('');
+
+      const completed = Object.keys(state.quizAnswers).length;
+
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-4 border-b-2 border-ink/15">
+          <div>
+            <div class="text-[10px] font-bold tracking-[0.18em] text-tealDark uppercase">STCM 250 · UNIT 1 · PAGE 5</div>
+            <h2 class="font-serif font-bold text-lg sm:text-xl text-ink">Unit 1 Study Guide &amp; Interactive Bias Check</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-tealDark text-white text-xs font-bold">${completed} / 3 Scenarios Reflected</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Left Column: Glossary -->
+          <div>
+            <h3 class="font-serif font-bold text-sm sm:text-base text-ink mb-2.5">Key STCM 250 Concepts Glossary</h3>
+            <div class="space-y-2.5">${glossaryHTML}</div>
+          </div>
+
+          <!-- Right Column: Interactive Bias Check -->
+          <div>
+            <h3 class="font-serif font-bold text-sm sm:text-base text-ink mb-2.5">Check Your Own Bias Activity</h3>
+            <div class="space-y-3">${quizHTML}</div>
+            ${completed === 3 ? `
+              <div class="mt-3 p-3.5 rounded-xl bg-tealDark text-white text-xs sm:text-sm font-medium shadow">
+                <strong>Unit 1 Complete!</strong> You reflected on all 3 bias scenarios—connecting viral hype (SARF), motivated reasoning, and value-based transparency to everyday college decisions.
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectQuizOption(qId, idx) {
+      state.quizAnswers[qId] = idx;
+      renderCurrentPage();
+    }
+
+    // =========================================================================
+    // 6. FLIP-PAGE NAVIGATION
+    // =========================================================================
+    function renderCurrentPage() {
+      const page = PAGES[state.currentPage];
+      const coverEl = document.getElementById('cover-view');
+      const openEl = document.getElementById('open-book-view');
+      const contentEl = document.getElementById('page-content');
+
+      if (page.type === 'cover') {
+        coverEl.classList.remove('hidden');
+        openEl.classList.add('hidden');
+        renderCoverCastPreview();
+      } else {
+        coverEl.classList.add('hidden');
+        openEl.classList.remove('hidden');
+        if (page.type === 'scene') {
+          contentEl.innerHTML = renderScenePage(page);
+          renderTranscriptionBar(page);
+          updateActiveVisuals();
+        } else {
+          contentEl.innerHTML = renderStudyGuidePage();
+        }
+      }
+
+      // Update Top Pills & Footer Controls
+      document.getElementById('top-nav-pills').innerHTML = PAGES.map(p => `
+        <button type="button" onclick="goToPage(${p.id})"
+                class="whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-bold transition ${p.id === state.currentPage ? 'bg-ink text-amberGlow shadow-sm' : 'bg-white text-ink/80 border border-ink/20 hover:bg-paperEdge'}">
+          ${p.pill}
+        </button>
+      `).join('');
+
+      document.getElementById('footer-page-indicator').textContent = page.type === 'cover' ? 'Cover' : `Page ${page.pageNum} of 5`;
+      const isFirst = state.currentPage === 0;
+      const isLast = state.currentPage === PAGES.length - 1;
+      ['prev-arrow-btn', 'footer-prev-btn'].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = isFirst; });
+      ['next-arrow-btn', 'footer-next-btn'].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = isLast; });
+    }
+
+    function renderCoverCastPreview() {
+      const wrap = document.getElementById('cover-cast-preview');
+      if (!wrap) return;
+      const previewEmotions = { cecilia: 'concerned', kaleena: 'optimistic', thy: 'stressed', neftali: 'thoughtful' };
+      wrap.innerHTML = CHAR_ORDER.map(cId => `
+        <div class="flex flex-col items-center">
+          ${renderCharacterAvatar(cId, previewEmotions[cId], 'w-16 h-16 sm:w-20 sm:h-20')}
+          <span class="text-[11px] font-bold text-white mt-1">${CHARACTERS[cId].name}</span>
+        </div>
+      `).join('');
+    }
+
+    function goToPage(targetIdx) {
+      if (targetIdx < 0 || targetIdx >= PAGES.length || targetIdx === state.currentPage || state.isFlipping) return;
+      stopAllAudio(true);
+      state.activeSpeakerCharId = null;
+
+      const dir = targetIdx > state.currentPage ? 'next' : 'prev';
+      const animateFlip = state.currentPage !== 0 && targetIdx !== 0 && window.innerWidth >= 768;
+
+      if (animateFlip) {
+        state.isFlipping = true;
+        const ov = document.getElementById('flip-overlay');
+        ov.classList.remove('flipping-next', 'flipping-prev');
+        void ov.offsetWidth;
+        ov.classList.add(dir === 'next' ? 'flipping-next' : 'flipping-prev');
+        setTimeout(() => {
+          state.currentPage = targetIdx;
+          renderCurrentPage();
+        }, 260);
+        setTimeout(() => {
+          ov.classList.remove('flipping-next', 'flipping-prev');
+          state.isFlipping = false;
+        }, 600);
+      } else {
+        state.currentPage = targetIdx;
+        renderCurrentPage();
+      }
+    }
+
+    function nextPage() { goToPage(state.currentPage + 1); }
+    function prevPage() { goToPage(state.currentPage - 1); }
+
+    // =========================================================================
+    // 7. 3-TAB PRODUCTION STUDIO MODAL (ART, AUDIO, LIVE SCRIPT EDITOR)
+    // =========================================================================
+    function switchStudioTab(tab) {
+      ['art', 'audio', 'scripts'].forEach(t => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const pnl = document.getElementById(`tab-panel-${t}`);
+        if (t === tab) {
+          btn.className = 'px-4 py-2 text-xs sm:text-sm font-bold rounded-t-lg border-t border-l border-r border-ink/20 bg-paper text-ink whitespace-nowrap';
+          pnl.classList.remove('hidden');
+        } else {
+          btn.className = 'px-4 py-2 text-xs sm:text-sm font-bold rounded-t-lg text-slate-600 hover:text-ink whitespace-nowrap';
+          pnl.classList.add('hidden');
+        }
+      });
+    }
+
+    function updateStudioStatus() {
+      const a = Object.keys(state.customArtURLs).length;
+      const v = Object.keys(state.customAudioURLs).length;
+      document.getElementById('studio-status').textContent = `${a} custom art · ${v} custom audio`;
+    }
+
+    function renderStudioArt() {
+      document.getElementById('studio-art-list').innerHTML = CHAR_ORDER.map(cId => {
+        const c = CHARACTERS[cId];
+        const has = !!state.customArtURLs[cId];
+        return `
+          <div class="bg-white rounded-xl border border-ink/20 p-3 flex items-center justify-between gap-2">
+            <div>
+              <div class="font-bold text-sm text-ink">${c.name}</div>
+              <div class="text-xs text-slate-600">${c.major}</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              ${has ? `<button type="button" onclick="resetArt('${cId}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">Reset</button>` : ''}
+              <label class="cursor-pointer px-3 py-1 rounded-lg bg-paper hover:bg-ink hover:text-white text-ink border border-ink/25 text-xs font-bold transition">
+                ${has ? 'Replace' : 'Upload PNG/SVG'}
+                <input type="file" accept="image/png,image/svg+xml,image/webp" class="hidden" onchange="uploadArt('${cId}', this)" />
+              </label>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function uploadArt(cId, input) {
+      const f = input.files && input.files[0];
+      if (!f) return;
+      if (state.customArtURLs[cId]) URL.revokeObjectURL(state.customArtURLs[cId]);
+      state.customArtURLs[cId] = URL.createObjectURL(f);
+      renderStudioArt();
+      updateStudioStatus();
+      renderCurrentPage();
+      showToast(`Updated portrait for ${CHARACTERS[cId].name}!`);
+    }
+
+    function resetArt(cId) {
+      if (state.customArtURLs[cId]) {
+        URL.revokeObjectURL(state.customArtURLs[cId]);
+        delete state.customArtURLs[cId];
+      }
+      renderStudioArt();
+      updateStudioStatus();
+      renderCurrentPage();
+      showToast(`Reset ${CHARACTERS[cId].name} to default illustration.`);
+    }
+
+    function renderStudioAudio() {
+      const entries = getAllBubbleEntries();
+      document.getElementById('studio-audio-list').innerHTML = entries.map(e => {
+        const has = !!state.customAudioURLs[e.bubbleId];
+        return `
+          <div class="p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div>
+              <div class="font-mono font-bold text-ink">${e.bubbleId}.mp3</div>
+              <div class="text-[11px] text-slate-600">${e.pageTitle} · <strong>${CHARACTERS[e.charId].name}</strong></div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="triggerCharacterSpeech(${e.pageId}, '${e.charId}')"
+                      class="px-2.5 py-1 rounded-lg bg-amberSoft text-ink font-bold hover:bg-amber-200 transition">
+                Test ▶
+              </button>
+              <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-paper hover:bg-ink hover:text-white text-ink border border-ink/25 font-bold transition">
+                ${has ? '✓ Loaded (Swap)' : 'Upload Audio'}
+                <input type="file" accept="audio/*" class="hidden" onchange="uploadAudio('${e.bubbleId}', this)" />
+              </label>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function uploadAudio(bubbleId, input) {
+      const f = input.files && input.files[0];
+      if (!f) return;
+      if (state.customAudioURLs[bubbleId]) URL.revokeObjectURL(state.customAudioURLs[bubbleId]);
+      state.customAudioURLs[bubbleId] = URL.createObjectURL(f);
+      renderStudioAudio();
+      updateStudioStatus();
+      showToast(`Loaded audio clip for ${bubbleId}!`);
+    }
+
+    function renderStudioScripts() {
+      const entries = getAllBubbleEntries();
+      document.getElementById('studio-scripts-list').innerHTML = entries.map(e => `
+        <div class="bg-white rounded-xl border border-ink/20 p-3">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold text-ink">${e.pageTitle} — ${CHARACTERS[e.charId].name} (${CHARACTERS[e.charId].major})</span>
+            ${e.isDraft ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold">Editable Draft</span>` : ''}
+          </div>
+          <textarea rows="3" onchange="updateScriptLine(${e.pageId}, '${e.charId}', this.value)"
+                    class="w-full rounded-lg border border-ink/25 p-2 text-xs text-ink focus:outline-none focus:border-tealDark">${e.text}</textarea>
+        </div>
+      `).join('');
+    }
+
+    function updateScriptLine(pageId, charId, newText) {
+      PAGES[pageId].lines[charId].text = newText.trim();
+      PAGES[pageId].lines[charId].isDraft = false;
+      if (state.currentPage === pageId) renderTranscriptionBar(PAGES[pageId]);
+      showToast(`Saved script for ${CHARACTERS[charId].name} (Page ${pageId})!`);
+    }
+
+    // =========================================================================
+    // 8. EVENTS & INITIALIZATION
+    // =========================================================================
+    document.getElementById('play-scene-btn').addEventListener('click', () => {
+      if (state.autoPlaying) {
+        stopAllAudio(true);
+        return;
+      }
+      const page = PAGES[state.currentPage];
+      if (page.type !== 'scene') {
+        showToast('Flip to Scenes 1–4 to play dialogue!');
+        return;
+      }
+      state.autoPlaying = true;
+      state.autoQueue = [...CHAR_ORDER];
+      updatePlaySceneBtn();
+      triggerCharacterSpeech(page.id, state.autoQueue.shift(), true);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const modalOpen = !document.getElementById('studio-modal').classList.contains('hidden');
+      if (modalOpen) return;
+      if (e.key === 'ArrowRight') nextPage();
+      if (e.key === 'ArrowLeft') prevPage();
+    });
+
+    const studioModal = document.getElementById('studio-modal');
+    const openStudio = () => { studioModal.classList.remove('hidden'); studioModal.classList.add('flex'); };
+    const closeStudio = () => { studioModal.classList.add('hidden'); studioModal.classList.remove('flex'); };
+    document.getElementById('open-studio-btn').addEventListener('click', openStudio);
+    document.getElementById('close-studio-btn').addEventListener('click', closeStudio);
+    document.getElementById('done-studio-btn').addEventListener('click', closeStudio);
+    studioModal.addEventListener('click', (e) => { if (e.target === studioModal) closeStudio(); });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderStudioArt();
+      renderStudioAudio();
+      renderStudioScripts();
+      renderCurrentPage();
+    });
+  </script>
+</body>
+</html>
