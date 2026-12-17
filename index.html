@@ -59,7 +59,7 @@
         14px 20px 44px rgba(14, 52, 70, 0.35),
         inset 18px 0 24px rgba(0, 0, 0, 0.25),
         inset -2px 0 4px rgba(255, 255, 255, 0.14);
-      border-radius: 6px 20px 20px 6px;
+      border-radius: 3px 10px 10px 3px;
       position: relative;
     }
     .book-cover::before {
@@ -75,17 +75,17 @@
     /* Open E-Book Binding Frame with Stacked Paper Edges */
     .ebook-binding {
       background: #0E3446;
-      padding: 10px 14px 14px 14px;
-      border-radius: 18px;
+      padding: 8px 12px 12px 12px;
+      border-radius: 6px;
       box-shadow:
-        0 24px 56px rgba(14, 52, 70, 0.26),
-        0 8px 20px rgba(0, 0, 0, 0.14);
+        0 20px 48px rgba(14, 52, 70, 0.24),
+        0 6px 16px rgba(0, 0, 0, 0.14);
       position: relative;
     }
     .ebook-page-sheet {
       position: relative;
       background: #FAF7F0;
-      border-radius: 10px;
+      border-radius: 3px;
       box-shadow:
         -5px 0 0 #ECE4D3,
         -9px 0 0 #E0D6C1,
@@ -124,7 +124,7 @@
       inset: 0;
       background: linear-gradient(90deg, #EDE5D4 0%, #FAF7F0 18%, #FAF7F0 86%, #E8DFCC 100%);
       backface-visibility: hidden;
-      border-radius: 0 10px 10px 0;
+      border-radius: 0 3px 3px 0;
       box-shadow: inset 0 0 24px rgba(14, 52, 70, 0.08);
     }
     .flip-sheet-back {
@@ -133,7 +133,7 @@
       background: linear-gradient(270deg, #EDE5D4 0%, #FAF7F0 18%, #FAF7F0 86%, #E8DFCC 100%);
       backface-visibility: hidden;
       transform: rotateY(180deg);
-      border-radius: 10px 0 0 10px;
+      border-radius: 3px 0 0 3px;
       box-shadow: inset 0 0 24px rgba(14, 52, 70, 0.08);
     }
     @keyframes flipPageNext {
@@ -147,24 +147,24 @@
       100% { transform: rotateY(180deg); box-shadow: 0 0 0 rgba(0,0,0,0); }
     }
 
-    /* Signature Top Scene Panel (matches user wireframe) */
+    /* Signature Top Scene Panel */
     .scene-panel-box {
-      border: 2.5px solid #0E3446;
-      border-radius: 32px;
+      border: 2px solid #0E3446;
+      border-radius: 6px;
       overflow: hidden;
       background: #FFFFFF;
       position: relative;
-      box-shadow: 0 6px 20px rgba(14, 52, 70, 0.08);
+      box-shadow: 0 4px 14px rgba(14, 52, 70, 0.07);
     }
 
-    /* Signature Bottom Transcription Bar (matches user wireframe) */
+    /* Signature Bottom Transcription Bar */
     .transcription-bar {
       background: #115E78;
-      border: 2.5px solid #0A3747;
+      border: 2px solid #0A3747;
       color: #FFFFFF;
-      border-radius: 6px;
-      padding: 18px 24px;
-      box-shadow: 0 4px 14px rgba(10, 55, 71, 0.16);
+      border-radius: 4px;
+      padding: 16px 22px;
+      box-shadow: 0 3px 10px rgba(10, 55, 71, 0.14);
     }
 
     /* Dark-Teal Oval Comic Speech Bubble (matches user wireframe) */
@@ -257,12 +257,12 @@
 <body class="flex flex-col min-h-screen antialiased selection:bg-amberSoft selection:text-ink">
 
   <!-- STICKY TOP TEXTBOOK BAR -->
-  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur border-b-2 border-ink/15 shadow-sm">
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur border-b border-ink/15">
     <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2">
       <!-- Book Title -->
       <div class="flex items-center gap-2.5">
         <button type="button" onclick="goToPage(0)" title="Return to Cover"
-                class="w-8 h-8 rounded-lg bg-ink text-amberGlow font-serif font-black text-xs flex items-center justify-center shadow-sm hover:bg-tealDark transition shrink-0">
+                class="w-8 h-8 rounded bg-ink text-amberGlow font-serif font-black text-xs flex items-center justify-center hover:bg-tealDark transition shrink-0">
           U1
         </button>
         <div>
@@ -271,22 +271,20 @@
         </div>
       </div>
 
-      <!-- Page / Scene Jump Pills -->
+      <!-- Page / Scene Jump Tabs -->
       <nav id="top-nav-pills" class="flex items-center gap-1 overflow-x-auto py-0.5 max-w-full" aria-label="Page navigation">
         <!-- Populated by JS -->
       </nav>
 
       <!-- Right Controls: Play Scene, Heard Counter -->
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex flex-wrap items-center gap-3">
         <button id="play-scene-btn" type="button"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-amberGlow hover:bg-amber-600 text-ink shadow-sm transition active:scale-95">
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-bold bg-amberGlow hover:bg-amber-600 text-ink transition active:scale-95">
           <svg id="play-scene-icon" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
           <span id="play-scene-label">Play Scene</span>
         </button>
 
-        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-tealDark/10 text-tealDark border border-tealDark/25">
-          <span id="heard-counter">0 / 16 Heard</span>
-        </div>
+        <span id="heard-counter" class="text-xs font-bold text-tealDark tabular-nums">0 / 16 Heard</span>
       </div>
     </div>
   </header>
@@ -311,9 +309,9 @@
             </div>
 
             <div class="text-center mt-7">
-              <span class="inline-block px-3 py-0.5 rounded-full bg-amberGlow/20 border border-amberGlow/50 text-amberGlow text-xs font-bold tracking-widest uppercase mb-3">
+              <div class="text-amberGlow text-xs font-bold tracking-[0.22em] uppercase mb-2">
                 Unit 1
-              </span>
+              </div>
               <h1 class="font-serif text-3xl sm:text-4xl font-black leading-tight text-white">
                 The Student Debate on AI
               </h1>
@@ -324,14 +322,14 @@
             </div>
 
             <!-- Mini Preview of All 4 Characters on Cover -->
-            <div id="cover-cast-preview" class="mt-7 grid grid-cols-4 gap-2 bg-white/10 backdrop-blur-sm rounded-2xl p-3 border border-white/15">
+            <div id="cover-cast-preview" class="mt-7 grid grid-cols-4 gap-2 py-3 border-t border-b border-white/15">
               <!-- Populated by JS -->
             </div>
           </div>
 
           <div class="pl-5 pt-7 text-center">
             <button type="button" onclick="goToPage(1)"
-                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-amberGlow hover:bg-amber-400 text-ink font-extrabold text-sm sm:text-base shadow-lg active:scale-95 transition">
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded bg-amberGlow hover:bg-amber-400 text-ink font-extrabold text-sm sm:text-base shadow active:scale-95 transition">
               <span>Open Textbook</span>
               <span aria-hidden="true">→</span>
             </button>
@@ -370,19 +368,19 @@
   <footer class="sticky bottom-0 z-30 bg-paper/95 backdrop-blur border-t border-ink/15 px-4 py-2">
     <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
       <button id="footer-prev-btn" type="button" onclick="prevPage()"
-              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-ink border border-ink/25 hover:bg-ink hover:text-white transition disabled:opacity-35 disabled:pointer-events-none">
+              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded text-xs font-bold bg-white text-ink border border-ink/25 hover:bg-ink hover:text-white transition disabled:opacity-35 disabled:pointer-events-none">
         ← Previous Page
       </button>
       <div id="footer-page-indicator" class="font-serif text-xs font-bold text-ink/75">Cover</div>
       <button id="footer-next-btn" type="button" onclick="nextPage()"
-              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-ink text-white hover:bg-tealDark transition disabled:opacity-35 disabled:pointer-events-none">
+              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded text-xs font-bold bg-ink text-white hover:bg-tealDark transition disabled:opacity-35 disabled:pointer-events-none">
         Next Page →
       </button>
     </div>
   </footer>
 
   <!-- TOAST MESSAGE (No alert()) -->
-  <div id="toast-box" class="fixed bottom-16 right-5 z-50 hidden max-w-sm bg-ink text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg border border-amberGlow/50"></div>
+  <div id="toast-box" class="fixed bottom-16 right-5 z-50 hidden max-w-sm bg-ink text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded shadow-lg border border-amberGlow/50"></div>
 
   <script>
     // =========================================================================
@@ -1141,20 +1139,20 @@
       const nextChar = CHARACTERS[order[nextIdx]];
 
       bar.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-white/20">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-amberGlow text-ink font-extrabold text-xs">${char.name}</span>
-            <span class="text-xs font-semibold text-sky-100">${char.major}</span>
-            <span class="px-2 py-0.5 rounded-full bg-white/15 text-white text-[11px] font-semibold capitalize">${line.emotion}</span>
-            <span class="px-2 py-0.5 rounded-full bg-white/10 text-sky-100 text-[11px]">${char.stance}</span>
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/20">
+          <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-xs">
+            <span class="font-serif font-bold text-sm text-amberGlow">${char.name}</span>
+            <span class="text-sky-100/90 font-medium">· ${char.major}</span>
+            <span class="text-sky-200/80 italic capitalize">· ${line.emotion}</span>
+            <span class="text-sky-200/75">· ${char.stance}</span>
           </div>
           <div class="flex items-center gap-2">
             <button type="button" onclick="toggleTranscriptVisibility()"
-                    class="px-2.5 py-1 rounded-md bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition">
+                    class="px-2.5 py-1 rounded bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition">
               ${state.hideTranscriptText ? 'Show Text' : 'Hide Text'}
             </button>
             <button type="button" onclick="triggerCharacterSpeech(${page.id}, '${nextChar.id}')"
-                    class="px-3 py-1 rounded-md bg-amberGlow hover:bg-amber-400 text-ink text-xs font-extrabold transition">
+                    class="px-3 py-1 rounded bg-amberGlow hover:bg-amber-400 text-ink text-xs font-extrabold transition">
               Next Speaker: ${nextChar.name} →
             </button>
           </div>
@@ -1200,27 +1198,25 @@
               ${renderCharacterAvatar(cId, line.emotion, 'w-28 h-32 sm:w-32 sm:h-36', line.artPath)}
             </div>
 
-            <!-- Dynamic Emotion Label (Always Left-to-Right, Never Mirrored) -->
-            <div class="mt-1 px-2.5 py-0.5 rounded-full bg-white/90 border border-ink/15 shadow-sm text-center">
-              <span class="font-comic text-sm sm:text-base font-bold text-ink capitalize">${line.emotion}</span>
-            </div>
+            <!-- Dynamic Emotion Label (Directly on scene, no box) -->
+            <span class="mt-1 font-comic text-sm sm:text-base font-bold text-ink capitalize [text-shadow:0_1px_6px_rgba(255,255,255,0.95),0_0_2px_rgba(255,255,255,0.95)]">${line.emotion}</span>
           </div>
         `;
       }).join('');
 
       return `
         <!-- Textbook Running Header -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-4 border-b-2 border-ink/15">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 pb-2.5 mb-4 border-b border-ink/20">
           <div>
             <div class="text-[10px] font-bold tracking-[0.18em] text-tealDark uppercase">STCM 250 · UNIT 1 · PAGE ${page.pageNum}</div>
             <h2 class="font-serif font-bold text-base sm:text-lg text-ink">${page.title}</h2>
           </div>
-          <span class="px-3 py-1 rounded-full bg-paperEdge border border-ink/15 text-xs font-semibold text-ink/80">
-            📍 ${page.location}
+          <span class="text-xs font-medium text-ink/70 italic">
+            ${page.location}
           </span>
         </div>
 
-        <!-- 1. TOP BOX: WIDE ROUNDED DESCRIPTIVE SCENE PANEL -->
+        <!-- 1. TOP SCENE PANEL -->
         <div class="scene-panel-box min-h-[340px] sm:min-h-[370px] flex flex-col justify-end">
           ${renderSceneBackgroundSVG(page.bgKey)}
           <div class="relative z-10 w-full px-3 sm:px-6 pt-16 sm:pt-20 pb-4 grid grid-cols-2 md:grid-cols-4 gap-y-6 gap-x-3 items-end">
@@ -1228,21 +1224,22 @@
           </div>
         </div>
 
-        <!-- 2. BOTTOM BOX: DEDICATED FULL-WIDTH DARK-TEAL TRANSCRIPTION BAR -->
+        <!-- 2. BOTTOM TRANSCRIPTION BAR -->
         <div class="transcription-bar mt-4">
           <div id="transcription-bar-inner"></div>
         </div>
 
-        <!-- 3. CLICKABLE STCM 250 CONCEPT NOTE PILL -->
-        <div class="mt-3.5">
+        <!-- 3. COLLAPSIBLE STCM 250 CONCEPT NOTE (Editorial Margin Note) -->
+        <div class="mt-4 border-l-4 border-amberGlow pl-3.5 py-0.5">
           <button type="button" onclick="document.getElementById('concept-box-${page.id}').classList.toggle('hidden')"
-                  class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amberSoft hover:bg-amber-200 border border-amberGlow/50 text-xs font-bold text-ink transition">
-            <span>★ STCM 250 Concept Note: ${page.concept.title}</span>
-            <span>▾</span>
+                  class="inline-flex items-center gap-1.5 text-xs font-bold text-ink hover:text-tealDark transition text-left">
+            <span class="text-amber-600">★</span>
+            <span>STCM 250 Concept Note: ${page.concept.title}</span>
+            <span class="text-ink/60">▾</span>
           </button>
-          <div id="concept-box-${page.id}" class="hidden mt-2 p-3.5 rounded-xl bg-white border border-ink/20 text-xs sm:text-sm text-ink leading-relaxed shadow-sm">
+          <div id="concept-box-${page.id}" class="hidden mt-2 text-xs sm:text-sm text-ink/90 leading-relaxed">
             <p>${page.concept.body}</p>
-            <div class="mt-1.5 text-xs font-bold text-tealDark">Course Connection: ${page.concept.citation}</div>
+            <div class="mt-1 text-xs font-semibold text-tealDark">Course Connection: ${page.concept.citation}</div>
           </div>
         </div>
       `;
@@ -1250,10 +1247,10 @@
 
     function renderStudyGuidePage() {
       const glossaryHTML = GLOSSARY.map((item, i) => `
-        <div class="bg-white rounded-xl border border-ink/20 p-3.5 shadow-sm">
+        <div class="py-3 border-b border-ink/15 last:border-b-0">
           <div class="font-serif font-bold text-xs sm:text-sm text-ink">${i + 1}. ${item.term}</div>
-          <p class="text-xs text-slate-700 mt-1 leading-relaxed">${item.def}</p>
-          <div class="text-[11px] font-bold text-tealDark mt-1.5">${item.cite}</div>
+          <p class="text-xs sm:text-[13px] text-slate-700 mt-1 leading-relaxed">${item.def}</p>
+          <div class="text-[11px] font-semibold text-tealDark mt-1">${item.cite}</div>
         </div>
       `).join('');
 
@@ -1261,20 +1258,20 @@
         const chosen = state.quizAnswers[q.id];
         const btns = q.choices.map((ch, idx) => `
           <button type="button" onclick="selectQuizOption('${q.id}', ${idx})"
-                  class="w-full text-left px-3 py-2 rounded-lg border text-xs transition ${chosen === idx ? 'bg-tealDark text-white border-tealBorder font-semibold' : 'bg-paper hover:bg-amberSoft/60 border-ink/20 text-ink'}">
+                  class="w-full text-left px-3 py-2 rounded border text-xs transition ${chosen === idx ? 'bg-tealDark text-white border-tealBorder font-semibold' : 'bg-white/70 hover:bg-amberSoft/50 border-ink/20 text-ink'}">
             ${ch.text}
           </button>
         `).join('');
 
         const fb = chosen !== undefined ? `
-          <div class="mt-2 p-2.5 rounded-lg bg-amberSoft/85 border border-amberGlow/50 text-xs text-ink leading-relaxed">
+          <div class="mt-2.5 pl-3 py-1.5 border-l-4 border-amberGlow bg-amberSoft/40 text-xs text-ink leading-relaxed">
             <strong class="text-tealBorder">${q.choices[chosen].concept}:</strong> ${q.choices[chosen].feedback}
           </div>
         ` : '';
 
         return `
-          <div class="bg-white rounded-xl border border-ink/20 p-3.5 shadow-sm">
-            <div class="font-bold text-xs sm:text-sm text-ink mb-2">${q.prompt}</div>
+          <div class="py-3.5 border-b border-ink/15 last:border-b-0">
+            <div class="font-semibold text-xs sm:text-sm text-ink mb-2">${q.prompt}</div>
             <div class="space-y-1.5">${btns}</div>
             ${fb}
           </div>
@@ -1284,27 +1281,27 @@
       const completed = Object.keys(state.quizAnswers).length;
 
       return `
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-4 border-b-2 border-ink/15">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 pb-2.5 mb-4 border-b border-ink/20">
           <div>
             <div class="text-[10px] font-bold tracking-[0.18em] text-tealDark uppercase">STCM 250 · UNIT 1 · PAGE 5</div>
             <h2 class="font-serif font-bold text-lg sm:text-xl text-ink">Unit 1 Study Guide &amp; Interactive Bias Check</h2>
           </div>
-          <span class="px-3 py-1 rounded-full bg-tealDark text-white text-xs font-bold">${completed} / 3 Scenarios Reflected</span>
+          <span class="text-xs font-bold text-tealDark tabular-nums">${completed} / 3 Scenarios Reflected</span>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <!-- Left Column: Glossary -->
           <div>
-            <h3 class="font-serif font-bold text-sm sm:text-base text-ink mb-2.5">Key STCM 250 Concepts Glossary</h3>
-            <div class="space-y-2.5">${glossaryHTML}</div>
+            <h3 class="font-serif font-bold text-sm sm:text-base text-ink pb-1.5 border-b border-ink/20">Key STCM 250 Concepts Glossary</h3>
+            <div>${glossaryHTML}</div>
           </div>
 
           <!-- Right Column: Interactive Bias Check -->
           <div>
-            <h3 class="font-serif font-bold text-sm sm:text-base text-ink mb-2.5">Check Your Own Bias Activity</h3>
-            <div class="space-y-3">${quizHTML}</div>
+            <h3 class="font-serif font-bold text-sm sm:text-base text-ink pb-1.5 border-b border-ink/20">Check Your Own Bias Activity</h3>
+            <div>${quizHTML}</div>
             ${completed === 3 ? `
-              <div class="mt-3 p-3.5 rounded-xl bg-tealDark text-white text-xs sm:text-sm font-medium shadow">
+              <div class="mt-3 border-l-4 border-tealDark bg-tealDark/10 text-ink p-3 text-xs sm:text-sm font-medium">
                 <strong>Unit 1 Complete!</strong> You reflected on all 3 bias scenarios—connecting viral hype (SARF), motivated reasoning, and value-based transparency to everyday college decisions.
               </div>
             ` : ''}
@@ -1343,10 +1340,10 @@
         }
       }
 
-      // Update Top Pills & Footer Controls
+      // Update Top Tabs & Footer Controls
       document.getElementById('top-nav-pills').innerHTML = PAGES.map(p => `
         <button type="button" onclick="goToPage(${p.id})"
-                class="whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-bold transition ${p.id === state.currentPage ? 'bg-ink text-amberGlow shadow-sm' : 'bg-white text-ink/80 border border-ink/20 hover:bg-paperEdge'}">
+                class="whitespace-nowrap px-2.5 py-1 text-xs font-semibold border-b-2 transition ${p.id === state.currentPage ? 'border-ink text-ink font-bold' : 'border-transparent text-slate-600 hover:text-ink hover:border-ink/25'}">
           ${p.pill}
         </button>
       `).join('');
