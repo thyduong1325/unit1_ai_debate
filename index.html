@@ -287,7 +287,7 @@
         <button id="open-studio-btn" type="button"
                 class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-ink text-ink hover:text-white border border-ink/30 transition">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
-          <span class="hidden sm:inline">Customize Art, Scripts &amp; Audio</span>
+          <span class="hidden sm:inline">Assets &amp; Script Studio</span>
           <span class="sm:hidden">Studio</span>
         </button>
 
@@ -393,8 +393,8 @@
     <div class="bg-paper rounded-2xl border-2 border-ink shadow-2xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden">
       <div class="px-6 py-4 bg-ink text-white flex items-center justify-between">
         <div>
-          <h2 class="font-serif text-lg font-bold">Customize Art, Scripts &amp; Audio</h2>
-          <p class="text-xs text-slate-200 mt-0.5">Upload Open Peeps portraits, swap voiceover MP3/WAV files, or edit scripts live.</p>
+          <h2 class="font-serif text-lg font-bold">Assets &amp; Script Studio</h2>
+          <p class="text-xs text-slate-200 mt-0.5">All final Open Peeps PNGs, .m4a voiceovers, and scripts are loaded automatically.</p>
         </div>
         <button id="close-studio-btn" type="button" class="p-1.5 rounded-lg hover:bg-white/15 transition" aria-label="Close studio">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -405,7 +405,7 @@
       <div class="flex border-b border-ink/20 bg-paperEdge px-5 pt-2 gap-1.5 overflow-x-auto">
         <button id="tab-btn-art" type="button" onclick="switchStudioTab('art')"
                 class="px-4 py-2 text-xs sm:text-sm font-bold rounded-t-lg border-t border-l border-r border-ink/20 bg-paper text-ink whitespace-nowrap">
-          1. Open Peeps Art
+          1. Open Peeps Art (16)
         </button>
         <button id="tab-btn-audio" type="button" onclick="switchStudioTab('audio')"
                 class="px-4 py-2 text-xs sm:text-sm font-bold rounded-t-lg text-slate-600 hover:text-ink whitespace-nowrap">
@@ -413,14 +413,14 @@
         </button>
         <button id="tab-btn-scripts" type="button" onclick="switchStudioTab('scripts')"
                 class="px-4 py-2 text-xs sm:text-sm font-bold rounded-t-lg text-slate-600 hover:text-ink whitespace-nowrap">
-          3. Edit Scripts
+          3. Final Scripts (16)
         </button>
       </div>
 
       <!-- Tab 1: Open Peeps Art -->
       <div id="tab-panel-art" class="p-5 overflow-y-auto space-y-4">
         <div class="bg-amberSoft/75 border border-amberGlow/40 rounded-xl p-3 text-xs sm:text-sm text-ink">
-          <strong>Open Peeps Ready:</strong> Upload a PNG or SVG exported from <strong>openpeeps.com</strong> for any student below—it will cleanly replace their avatar across all 4 scenes.
+          <strong>Open Peeps Loaded:</strong> All 16 scene-specific PNG portraits from <code class="bg-white px-1 rounded font-mono text-[11px]">Page 1/</code>–<code class="bg-white px-1 rounded font-mono text-[11px]">Page 4/</code> are active by default. You can optionally upload a temporary image override per student below.
         </div>
         <div id="studio-art-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
       </div>
@@ -428,7 +428,7 @@
       <!-- Tab 2: Voiceover Audio -->
       <div id="tab-panel-audio" class="hidden p-5 overflow-y-auto space-y-4">
         <div class="bg-amberSoft/75 border border-amberGlow/40 rounded-xl p-3 text-xs sm:text-sm text-ink">
-          <strong>Team Audio Loader:</strong> Upload your <code class="bg-white px-1 rounded font-mono text-[11px]">.mp3</code> or <code class="bg-white px-1 rounded font-mono text-[11px]">.wav</code> clips to override the built-in browser speech preview. When hosting, you can also place files in <code class="bg-white px-1 rounded font-mono text-[11px]">./audio/sceneX_character.mp3</code>.
+          <strong>Voiceover Clips Ready:</strong> All 16 team <code class="bg-white px-1 rounded font-mono text-[11px]">.m4a</code> recordings from <code class="bg-white px-1 rounded font-mono text-[11px]">Page 1/</code>–<code class="bg-white px-1 rounded font-mono text-[11px]">Page 4/</code> play automatically on click (with browser speech fallback if a clip fails to load).
         </div>
         <div id="studio-audio-list" class="divide-y divide-ink/15 border border-ink/20 rounded-xl bg-white"></div>
       </div>
@@ -436,13 +436,13 @@
       <!-- Tab 3: Edit Scripts -->
       <div id="tab-panel-scripts" class="hidden p-5 overflow-y-auto space-y-4">
         <div class="bg-amberSoft/75 border border-amberGlow/40 rounded-xl p-3 text-xs sm:text-sm text-ink">
-          <strong>Live Script Editor:</strong> Edit any character's dialogue below (great for pasting Thy &amp; Neftali's finalized lines). Changes immediately update the Transcription bar and browser preview voice.
+          <strong>Final Script Inspector:</strong> All finalized STCM 250 lines are loaded. You can adjust any line below to preview transcript updates live.
         </div>
         <div id="studio-scripts-list" class="space-y-4"></div>
       </div>
 
       <div class="px-6 py-3 bg-paperEdge border-t border-ink/15 flex items-center justify-between">
-        <span id="studio-status" class="text-xs font-semibold text-tealDark">0 custom art · 0 custom audio</span>
+        <span id="studio-status" class="text-xs font-semibold text-tealDark">16 PNGs &amp; 16 .m4a clips loaded</span>
         <button id="done-studio-btn" type="button" class="px-4 py-1.5 rounded-lg bg-ink text-white text-xs sm:text-sm font-bold hover:bg-tealDark transition">
           Done
         </button>
@@ -457,12 +457,16 @@
     // =========================================================================
     // 1. CHARACTER METADATA & 6-PAGE E-BOOK DATA
     // =========================================================================
+    function encodeAssetPath(path) {
+      return path.split('/').map(encodeURIComponent).join('/');
+    }
+
     const CHARACTERS = {
       cecilia: {
         id: 'cecilia',
         name: 'Cecilia',
         major: 'Psychology',
-        stance: 'Cautiously Against AI',
+        stance: 'Leans Against AI',
         aura: '#D6ECEF',
         badgeBg: 'bg-teal-700',
         voice: { pitch: 1.05, rate: 0.96 }
@@ -488,7 +492,7 @@
       neftali: {
         id: 'neftali',
         name: 'Neftali',
-        major: 'Biology / Pre-Med',
+        major: 'Accounting',
         stance: 'Critical & Values-Driven',
         aura: '#EBE1F6',
         badgeBg: 'bg-purple-700',
@@ -504,79 +508,89 @@
         id: 1,
         pill: '1: Quad',
         pageNum: 1,
-        title: 'Scene 1 — Campus Quad: Four Majors, Four Lenses',
+        title: 'Scene 1 — Campus Quad: Meet the Students',
         location: 'University Campus Quad · Sunny Afternoon',
         bgKey: 'quad',
         type: 'scene',
+        speakerOrder: ['cecilia', 'kaleena', 'thy', 'neftali'],
         concept: {
-          title: 'Science–Society Interdependence & Disciplinary Perspectives',
+          title: 'Science–Society Interdependence & Competing Disciplinary Norms',
           citation: 'STCM 250 Core Framework',
-          body: 'Emerging technologies never exist in a vacuum. Each academic discipline frames AI through its own values—whether interpersonal empathy in Psychology, audience trust in Strategic Communication, efficiency in Computer Science, or patient ethics in Biology.'
+          body: 'Introduces science–society interdependence and competing disciplinary norms. AI is not judged identically across campus because each field prioritizes different human values—interpersonal empathy in Psychology, brand trust in Strategic Communication, technical efficiency in Computer Science, and human oversight in Accounting.'
         },
         lines: {
           cecilia: {
             bubbleId: 'scene1_cecilia',
             emotion: 'concerned',
-            isDraft: false,
-            text: "Psychology studies how people act, think, and feel with research to figure out why we do things as humans. As a student in the psychology major, AI use is very, very limited, often the extent to which it is used to make studying for exams a light task by creating practice problems to reflect and utilize alongside the textbook and written notes from class. In the classroom, we reflect and analyze how AI is interfering with relationships with others. With this research and discussion in class, many of the relationships with AI hurt interpersonal relations with one another as there is very little human connection, which is what allows for empathy, self-awareness, and our ways of self-regulation. Overall, AI in psychology is typically valued as the idea that constant use of it can hurt and damage one's relationships with humans as it deletes the need for asking someone for help or simply an opinion; however, many students find it helpful when used on a surface level of asking for study help regarding making exams to have hypothetical questions to expand and dig deep on the topics they are studying in class. The use of AI in this respective major is seen as a negative when regarding the basis of human interaction and well-being, but used for creation of study materials makes AI a tool used in academics that should only be used in moderation."
+            artPath: 'Page 1/Cecilia - 1.png',
+            audioPath: 'Page 1/Cecilia - page one recording.m4a',
+            text: "Hi, I’m Cecilia, a Psychology major. In my field, AI use is very limited. Mostly making surface-level practice quizzes alongside our textbooks and notes. In class, we discuss how relying on AI can hurt interpersonal relationships because it removes the need to ask another person for help. Personally, I lean against AI because long-term dependence damages empathy and real human connection."
           },
           kaleena: {
             bubbleId: 'scene1_kaleena',
             emotion: 'thoughtful',
-            isDraft: false,
-            text: "Strategic communication is about planning how a brand, organization, or person shares its message so it reaches the right audience in the right way. As a strategic communication major, I see AI used much more often than in many other majors because it's quickly becoming part of the industry itself. Professionals use AI to brainstorm campaign ideas, draft social media captions, sort through audience data, and track what people are saying about a brand online. In class, we talk about both sides. AI can save time on the busy work, but it also raises big questions about honesty and trust. If a company posts AI-generated content without telling its audience, or if AI creates fake images or false information, it can damage a brand's reputation fast. Overall, AI in strategic communication is seen as a useful tool that's here to stay, but one that has to be used ethically and transparently. The human side of the work still matters most: understanding people, building relationships, and telling stories that feel real."
+            artPath: 'Page 1/Kaleena - 1.png',
+            audioPath: 'Page 1/Kaleena - AI (thoughtful) page 1.m4a',
+            text: "I’m Kaleena, a Strategic Communication major. In my industry, AI is already used to brainstorm campaigns, draft captions, and track audience feedback. As a social media intern for a local farmers market, I’m cautiously in favor of it when I’m stuck on wording, as long as it’s a starting point, not the final product. As always real people should check the facts so audiences don’t lose trust."
           },
           thy: {
             bubbleId: 'scene1_thy',
             emotion: 'stressed',
-            isDraft: true,
-            text: "In Computer Science, AI coding assistants and debugging tools are practically everywhere in our labs. They help us untangle syntax errors and explore complex algorithms way faster, which feels huge when deadlines pile up. At the same time, there is constant pressure to build faster and faster—and I worry whether relying on autocomplete keeps students from truly mastering the core fundamentals underneath the code."
+            artPath: 'Page 1/Thy - 1.png',
+            audioPath: 'Page 1/Thy - Page 1 Meet the Students.m4a',
+            text: "Hey, I’m Thy, studying Computer Science. Honestly, I use AI almost every day to debug code and break down dense concepts faster. Half my classmates say refusing to use AI puts you behind, while the other half side-eye anyone who opens a chatbot. It feels like you can’t win either way."
           },
           neftali: {
             bubbleId: 'scene1_neftali',
             emotion: 'thoughtful',
-            isDraft: true,
-            text: "In Biology and pre-med courses, we see how AI is already transforming diagnostic imaging, clinical research, and protein modeling. That scientific progress is genuinely exciting—but new science never exists in a vacuum. Every algorithm trained on medical data raises real ethical stakes for patient safety, fairness, and human accountability."
+            artPath: 'Page 1/Neftali - 1.png',
+            audioPath: 'Page 1/Neftali - Meet the Students.m4a',
+            text: "Hi, I’m Neftali, an Accounting Major. In the accounting world, AI is slowly being integrated into everyday usage. AI is currently being used as a tool to close books faster, making tasks more efficient by automating repetitive tasks and flagging issues in real time. As someone who is looking into joining the accounting field, I am not concerned about the usage of AI. The reason is that at the end of the day AI isn’t perfect and will need to be overseen by a human."
           }
         }
       },
       {
         id: 2,
-        pill: '2: Stances',
+        pill: '2: Feed',
         pageNum: 2,
-        title: 'Scene 2 — Campus Study Lounge: Personal Stances & Viral Hype',
+        title: 'Scene 2 — Campus Study Lounge: The Feed vs. The Classroom',
         location: 'Student Study Lounge · Digital Noticeboard',
         bgKey: 'lounge',
         type: 'scene',
+        speakerOrder: ['thy', 'cecilia', 'kaleena', 'neftali'],
         concept: {
-          title: 'Social Amplification of Risk Framework (SARF) & Algorithmic Hype',
+          title: 'Social Amplification of Risk Framework (SARF) & Algorithmic Reinforcement',
           citation: 'Wirz et al. (2018); Kasperson et al. (1988)',
-          body: 'Social media platforms act as powerful amplification stations where uncontrolled user engagement magnifies fear and career panic—creating ripple effects that push students to react emotionally rather than evaluate balanced evidence.'
+          body: 'Applies the Social Amplification of Risk Framework (SARF) and algorithmic reinforcement (Wirz et al., 2018), illustrating how social platforms heighten emotion, amplify fear-driven claims, and compete with official institutional guidance.'
         },
         lines: {
           cecilia: {
             bubbleId: 'scene2_cecilia',
             emotion: 'concerned',
-            isDraft: false,
-            text: "Personally, I am indifferent about AI. This is because of the real-time issues I have researched and discussed in my psychology classes, which showcase how long-term dependence on this can hurt us as a society with the lack of interpersonal connections. Why I am indifferent is due to the idea that surface-level use of it for studying is seen as a typical and decently reliable source for making personalized quizzes for difficult classes one might take. But if I had to choose, I would say I am pretty against AI usage as it damages social aspects of the human lifestyle and there are other ways to reach study tools rather than just turning to AI."
+            artPath: 'Page 2/Cecilia - 2.png',
+            audioPath: 'Page 2/Cecilia - page two recording.m4a',
+            text: "That fear is exactly what worries me from a psychology standpoint. Even surveys show around 30 percent of students now rely less on professors or tutoring centers because of AI. When panic pushes us to turn to a bot instead of a classmate or mentor, we lose self-awareness, self-regulation, and genuine support."
           },
           kaleena: {
             bubbleId: 'scene2_kaleena',
-            emotion: 'optimistic',
-            isDraft: false,
-            text: "Personally, I'm cautiously in favor of AI. As a social media intern for a local farmers market, I can see how AI could help with things like coming up with post ideas or fixing my wording when I'm stuck. At the same time, I've learned in my classes how quickly audiences lose trust when something feels fake or impersonal. That's why I think AI should be a starting point, not the final product. If I had to choose, I'd say I'm for AI as long as there's a real person behind it making the decisions, checking the facts, and making sure the message actually sounds human."
+            emotion: 'skeptical',
+            artPath: 'Page 2/Kaleena - 2.png',
+            audioPath: 'Page 2/Kaleena - AI (storytelling) page 2.m4a',
+            text: "And think about who’s posting those scary headlines, Thy. In strategic communication, we see how outrage and urgency drive clicks. If a brand or an influencer uses hype without honesty, it might go viral today, but it destroys credibility. Real employers still care most about human judgment and authentic storytelling."
           },
           thy: {
             bubbleId: 'scene2_thy',
             emotion: 'stressed',
-            isDraft: true,
-            text: "Honestly, I feel stuck in the middle. Every time I open TikTok or LinkedIn, viral tech influencers shout that 'AI won't replace you—someone using 10 AI tools will,' or claim traditional degrees are already obsolete. Meanwhile, my professors warn us about academic integrity. It's exhausting trying to figure out how to stay employable without crossing an ethical line."
+            artPath: 'Page 2/Thy - 2.png',
+            audioPath: 'Page 2/Thy - Page 2 The Feed vs. The classroom.m4a',
+            text: "Look at my feed right now! Another viral post quoting that line: ‘AI won’t take your job, someone using AI will.’ Creators on LinkedIn and TikTok keep saying traditional degrees are obsolete unless you master ten AI tools before graduation. How am I supposed to ignore that kind of pressure?"
           },
           neftali: {
             bubbleId: 'scene2_neftali',
-            emotion: 'skeptical',
-            isDraft: true,
-            text: "Notice what's happening on that screen behind us, Thy. Under the Social Amplification of Risk Framework, social media algorithms reward extreme fear and viral hype because outrage drives clicks. Those posts turn normal career uncertainty into panic, pushing students to react emotionally instead of checking balanced evidence."
+            emotion: 'thoughtful',
+            artPath: 'Page 2/Neftali - 2.png',
+            audioPath: 'Page 2/Neftali - The Feed vs The Classroom.m4a',
+            text: "There’s actually a name for what’s happening to your feed: the Social Amplification of Risk. Social media algorithms magnify emotional extremes and unverified warnings, turning normal career uncertainty into full-blown panic so you react emotionally instead of checking actual facts."
           }
         }
       },
@@ -584,39 +598,44 @@
         id: 3,
         pill: '3: Debate',
         pageNum: 3,
-        title: 'Scene 3 — Student Union Auditorium: The Debate Clash',
+        title: 'Scene 3 — Student Union Auditorium: The Campus Debate',
         location: 'Student Union Auditorium · Campus Panel Forum',
         bgKey: 'auditorium',
         type: 'scene',
+        speakerOrder: ['cecilia', 'thy', 'kaleena', 'neftali'],
         concept: {
           title: 'Technology Stigmatization & Motivated Reasoning',
-          citation: 'Wirz et al. (2018); STCM 250 Course Readings',
-          body: 'Stigmatizing a technology or its users polarizes campus dialogue, while motivated reasoning causes us to accept studies and headlines that confirm our preexisting gut feelings and dismiss evidence that challenges our side.'
+          citation: 'Wirz et al. (2018); Hemesath & Tepe (2025); Hart & Nisbet (2012)',
+          body: 'Highlights technology stigmatization and blame attribution (Wirz et al., 2018) alongside motivated reasoning (Hemesath & Tepe, 2025; Hart & Nisbet, 2012), explaining why simply throwing competing statistics at polarized students rarely resolves the debate.'
         },
         lines: {
           cecilia: {
             bubbleId: 'scene3_cecilia',
             emotion: 'skeptical',
-            isDraft: true,
-            text: "Even if we avoid viral panic, look at what happens in everyday campus life. When students default to chatbots instead of asking a classmate, visiting office hours, or working with a tutor, we quietly erode empathy and real academic community. Convenience shouldn't come at the cost of human connection."
+            artPath: 'Page 3/Cecilia - 3.png',
+            audioPath: 'Page 3/Cecilia - page three recording.m4a',
+            text: "Let’s be honest. There are real risks here. Studies from Wharton show that when students use AI without guardrails, it acts as a crutch and their unaided exam scores actually drop. There are plenty of human ways to study without risking dependence on an algorithm that weakens our own thinking."
           },
           kaleena: {
             bubbleId: 'scene3_kaleena',
-            emotion: 'skeptical',
-            isDraft: true,
-            text: "I completely agree that human connection comes first, Cecilia—but labeling every student who touches AI as dishonest is its own stereotype. Technology stigmatization shuts down honest conversation. Ethical transparency is the difference between using AI responsibly as a brainstorm tool and letting it replace your voice."
+            emotion: 'concerned',
+            artPath: 'Page 3/Kaleena - 3.png',
+            audioPath: 'Page 3/Kaleena - AI (concerned) page 3.m4a',
+            text: "Both sides have a point, though. In communications, we’ve seen chatbots invent fake citations and fake images, and if you publish that without checking, your reputation is gone. At the same time, banning AI completely ignores how workplaces actually operate. The problem is mindless outsourcing, not transparent use."
           },
           thy: {
             bubbleId: 'scene3_thy',
-            emotion: 'stressed',
-            isDraft: true,
-            text: "Wait—I was about to cite productivity studies showing AI helps coders solve technical tasks faster, while ignoring the retention studies right next to it on the projector! It's honestly way too easy to cherry-pick whichever study backs up what you already want to believe."
+            emotion: 'skeptical',
+            artPath: 'Page 3/Thy - 3.png',
+            audioPath: 'Page 3/Thy - Page 3 The campus debate.m4a',
+            text: "Hold on, Cecilia! Using AI doesn’t automatically make someone lazy or a cheater! A third of college students say it helps them grasp tough concepts faster, and some even rewrite their own essays just to avoid false AI-detector flags. Calling every AI user dependent just stigmatizes a legitimate learning tool."
           },
           neftali: {
             bubbleId: 'scene3_neftali',
             emotion: 'thoughtful',
-            isDraft: true,
-            text: "That's motivated reasoning in action on all sides. Our preexisting gut attitudes toward AI shape which statistics, headlines, and peer stories we accept or dismiss. If we only argue to defend our label—pro-AI versus anti-AI—we miss the deeper question of what genuine learning requires."
+            artPath: 'Page 3/Neftali - 3.png',
+            audioPath: 'Page 3/Neftali - The Campus Debate.m4a',
+            text: "Notice what we’re all doing right now? It’s called motivated reasoning. Research shows our gut feelings about AI make us grab onto studies that prove our side right and brush off anything that challenges us, even when both the benefits and the harms are backed by real evidence."
           }
         }
       },
@@ -628,35 +647,40 @@
         location: 'Campus Coffee Shop · Golden Hour',
         bgKey: 'cafe',
         type: 'scene',
+        speakerOrder: ['thy', 'cecilia', 'kaleena', 'neftali'],
         concept: {
           title: 'Value-Based Narrative Trust & Cognition Goal',
           citation: 'Yang, Arpan, Ophir, & Shah (2026)',
-          body: 'Leading with shared, benevolent values—like genuine learning, honesty, and care for others—builds trustworthiness and character identification far more effectively than fear or hype, supporting our unit goal of critical cognition.'
+          body: 'Models value-based narrative communication (Yang et al., 2026) and our project’s cognition goal: shifting from career fear and group labels toward shared, benevolent values (honesty, empathy, genuine learning) builds mutual trust and equips students to make informed, ethical decisions.'
         },
         lines: {
           cecilia: {
             bubbleId: 'scene4_cecilia',
             emotion: 'thoughtful',
-            isDraft: true,
-            text: "Talking this through over coffee actually feels a lot healthier than pure fear. Setting clear, human-centered boundaries—keeping real relationships and empathy first, while allowing transparent, limited study aids in moderation—is a middle ground I can respect."
+            artPath: 'Page 4/Cecilia - 4.png',
+            audioPath: 'Page 4/Cecilia - page four recording.m4a',
+            text: "And I realize I shouldn’t assume everyone using AI is avoiding real effort. Hearing that you care about actual learning and still value human relationships, makes it easier to see middle ground. Used in strict moderation for practice questions, it’s a tool, as long as it never replaces human connection."
           },
           kaleena: {
             bubbleId: 'scene4_kaleena',
-            emotion: 'optimistic',
-            isDraft: true,
-            text: "Exactly! It comes back to benevolence and honesty. When students lead with shared values—genuine learning, fact-checking, and transparency—instead of hiding shortcuts or judging each other, trust grows across every major."
+            emotion: 'excited',
+            artPath: 'Page 4/Kaleena - 4.png',
+            audioPath: 'Page 4/Kaleena - AI (excited) page 4.m4a',
+            text: "That’s the exact balance we want: honesty, transparency, and keeping a real human in the driver’s seat. Whether it’s a farmers market post or a class assignment, AI should be a brainstorming spark, never a substitute for our own voice or fact-checking."
           },
           thy: {
             bubbleId: 'scene4_thy',
             emotion: 'thoughtful',
-            isDraft: true,
-            text: "I'm definitely muting those fear-mongering career accounts tonight. Going forward, I want to use AI strictly to quiz my understanding and check my logic—never to bypass the struggle that actually builds real skill."
+            artPath: 'Page 4/Thy - 4.png',
+            audioPath: 'Page 4/Thy - Page 4 The Reality Check.m4a',
+            text: "Okay, fair point, Neftali. I was definitely dismissing skeptics as outdated without listening to what they’re actually protecting. Just because a tool saves time doesn’t mean it’s helping me grow. If I skip the productive struggle, I’m the one paying the price later."
           },
           neftali: {
             bubbleId: 'scene4_neftali',
-            emotion: 'optimistic',
-            isDraft: true,
-            text: "That's our real takeaway for Unit 1. Technology doesn't decide our values—we do. When we look past peer stereotypes, viral misinformation, and our own motivated reasoning, we can use AI critically, ethically, and on our own terms."
+            emotion: 'excited',
+            artPath: 'Page 4/Neftali - 4.png',
+            audioPath: 'Page 4/Neftali - The Reality Check.m4a',
+            text: "Exactly. Technology doesn’t choose our values, we do. When we look past peer stereotypes, viral career panic, and our own biases, we can use AI critically: letting it support genuine learning where it helps, and drawing firm ethical boundaries where human thinking comes first."
           }
         }
       },
@@ -687,7 +711,7 @@
       },
       {
         term: 'Motivated Reasoning',
-        cite: 'STCM 250 Course Readings',
+        cite: 'Hemesath & Tepe (2025); Hart & Nisbet (2012)',
         def: 'The tendency for our preexisting emotional attitudes and identities to bias how we interpret objective evidence—accepting studies that confirm our view and dismissing those that challenge it.'
       },
       {
@@ -978,209 +1002,21 @@
     }
 
     // =========================================================================
-    // 3. EXPRESSIVE CHARACTER PORTRAIT GENERATOR (Matches User Mockup + 5 Emotions)
+    // 3. OPEN PEEPS CHARACTER PORTRAIT RENDERER (LOCAL PNGs FROM PAGE 1-4)
     // =========================================================================
-    function getEmotionSVGParts(emotion) {
-      if (emotion === 'concerned') {
-        return {
-          brows: `
-            <path d="M47 47 Q52 43 57 46" stroke="#1E2430" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-            <path d="M73 46 Q78 43 83 47" stroke="#1E2430" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-          `,
-          eyes: `
-            <circle cx="52" cy="54" r="3" fill="#1E2430"/>
-            <circle cx="53" cy="53" r="1" fill="#FFF"/>
-            <circle cx="78" cy="54" r="3" fill="#1E2430"/>
-            <circle cx="79" cy="53" r="1" fill="#FFF"/>
-          `,
-          mouth: `<path d="M58 69 Q65 65 72 69" stroke="#1E2430" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
-          icon: `
-            <g transform="translate(96, 12)">
-              <path d="M7 2 C10 8, 13 11, 13 15 A6.5 6.5 0 1 1 0 15 C0 11, 3 8, 7 2 Z" fill="#60A5FA" stroke="#0E3446" stroke-width="1.8"/>
-              <path d="M17 14 Q21 10 25 14 Q29 18 33 14" stroke="#64748B" stroke-width="2" fill="none" stroke-linecap="round"/>
-            </g>
-          `
-        };
-      }
-      if (emotion === 'skeptical') {
-        return {
-          brows: `
-            <path d="M46 47 Q52 46 58 47" stroke="#1E2430" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-            <path d="M72 46 Q78 39 85 44" stroke="#1E2430" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-          `,
-          eyes: `
-            <ellipse cx="53" cy="54" rx="3" ry="2.2" fill="#1E2430"/>
-            <ellipse cx="79" cy="54" rx="3" ry="2.2" fill="#1E2430"/>
-            <line x1="47" y1="51.5" x2="58" y2="51.5" stroke="#1E2430" stroke-width="2"/>
-            <line x1="73" y1="51.5" x2="84" y2="51.5" stroke="#1E2430" stroke-width="2"/>
-          `,
-          mouth: `<path d="M58 68 Q65 66 72 65" stroke="#1E2430" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
-          icon: `
-            <g transform="translate(96, 8)">
-              <text x="0" y="20" font-family="Patrick Hand, cursive" font-size="24" font-weight="bold" fill="#C85A32" stroke="#0E3446" stroke-width="0.6">?!</text>
-            </g>
-          `
-        };
-      }
-      if (emotion === 'stressed') {
-        return {
-          brows: `
-            <path d="M45 45 Q52 40 58 46" stroke="#1E2430" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-            <path d="M72 46 Q78 40 85 45" stroke="#1E2430" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-          `,
-          eyes: `
-            <circle cx="52" cy="54" r="4.4" fill="#FFF" stroke="#1E2430" stroke-width="2"/>
-            <circle cx="52" cy="54" r="1.9" fill="#1E2430"/>
-            <circle cx="78" cy="54" r="4.4" fill="#FFF" stroke="#1E2430" stroke-width="2"/>
-            <circle cx="78" cy="54" r="1.9" fill="#1E2430"/>
-          `,
-          mouth: `<path d="M56 68 Q60 65 65 68 Q70 71 74 67" stroke="#1E2430" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
-          icon: `
-            <g transform="translate(92, 6)">
-              <rect x="4" y="2" width="24" height="16" rx="4" fill="#EF4444" stroke="#0E3446" stroke-width="1.6"/>
-              <text x="16" y="13" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#FFF">99+</text>
-              <path d="M3 22 C5 26, 7 28, 7 30 A3 3 0 1 1 1 30 C1 28, 2 26, 3 22 Z" fill="#60A5FA" stroke="#0E3446" stroke-width="1.3"/>
-            </g>
-          `
-        };
-      }
-      if (emotion === 'optimistic') {
-        return {
-          brows: `
-            <path d="M46 44 Q52 39 58 44" stroke="#1E2430" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-            <path d="M72 44 Q78 39 84 44" stroke="#1E2430" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-          `,
-          eyes: `
-            <circle cx="52" cy="53" r="3.3" fill="#1E2430"/>
-            <circle cx="53.2" cy="51.8" r="1.1" fill="#FFF"/>
-            <circle cx="78" cy="53" r="3.3" fill="#1E2430"/>
-            <circle cx="79.2" cy="51.8" r="1.1" fill="#FFF"/>
-          `,
-          mouth: `<path d="M56 65 Q65 75 74 65" stroke="#1E2430" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
-          icon: `
-            <g transform="translate(95, 8)" fill="#F59E0B" stroke="#0E3446" stroke-width="1.3">
-              <path d="M10 0 L12.5 7 L20 9.5 L12.5 12 L10 19 L7.5 12 L0 9.5 L7.5 7 Z"/>
-            </g>
-          `
-        };
-      }
-      // thoughtful (default)
-      return {
-        brows: `
-          <path d="M46 46 Q52 43 58 46" stroke="#1E2430" stroke-width="2.3" fill="none" stroke-linecap="round"/>
-          <path d="M72 46 Q78 43 84 46" stroke="#1E2430" stroke-width="2.3" fill="none" stroke-linecap="round"/>
-        `,
-        eyes: `
-          <circle cx="53" cy="53" r="2.9" fill="#1E2430"/>
-          <circle cx="54" cy="52" r="1" fill="#FFF"/>
-          <circle cx="79" cy="53" r="2.9" fill="#1E2430"/>
-          <circle cx="80" cy="52" r="1" fill="#FFF"/>
-        `,
-        mouth: `<path d="M59 67 Q65 70 71 66.5" stroke="#1E2430" stroke-width="2.3" fill="none" stroke-linecap="round"/>`,
-        icon: `
-          <g transform="translate(92, 10)">
-            <ellipse cx="14" cy="11" rx="13" ry="8" fill="#FFFFFF" stroke="#0E3446" stroke-width="1.8" stroke-dasharray="3 2"/>
-            <circle cx="9" cy="11" r="1.5" fill="#0E3446"/>
-            <circle cx="14" cy="11" r="1.5" fill="#0E3446"/>
-            <circle cx="19" cy="11" r="1.5" fill="#0E3446"/>
-          </g>
-        `
-      };
-    }
-
-    function renderCharacterAvatar(charId, emotion = 'thoughtful', sizeClass = 'w-28 h-28 sm:w-32 sm:h-32') {
+    function renderCharacterAvatar(charId, emotion = 'thoughtful', sizeClass = 'w-28 h-32 sm:w-32 sm:h-36', artPath = null) {
       const char = CHARACTERS[charId];
-      // If user uploaded custom Open Peeps PNG/SVG, display it cleanly
-      if (state.customArtURLs[charId]) {
-        return `
-          <div class="relative ${sizeClass} flex items-center justify-center">
-            <div class="speaking-ring opacity-0 transition-all duration-300 absolute inset-0 rounded-full border-4 border-amberGlow bg-amberSoft/40"></div>
-            <img src="${state.customArtURLs[charId]}" alt="${char.name}" class="relative z-10 w-full h-full object-contain rounded-full drop-shadow-sm" />
-          </div>
-        `;
-      }
-
-      const expr = getEmotionSVGParts(emotion);
-      let backHair = '', outfit = '', frontHair = '', accessories = '', skin = '#F3C9A6';
-
-      if (charId === 'cecilia') {
-        skin = '#F3C9A6';
-        backHair = `<path d="M29 52 C24 20, 106 20, 101 52 C106 68, 98 84, 102 96 C92 100, 84 95, 82 88 L48 88 C46 95, 38 100, 28 96 C32 84, 24 68, 29 52 Z" fill="#3B2314" stroke="#1E2430" stroke-width="2.6"/>`;
-        outfit = `
-          <path d="M20 124 C22 94, 38 86, 65 86 C92 86, 108 94, 110 124 Z" fill="#FFFFFF" stroke="#1E2430" stroke-width="2.6"/>
-          <path d="M18 124 C20 93, 35 86, 52 86 L55 124 Z" fill="#2B7A78" stroke="#1E2430" stroke-width="2.6"/>
-          <path d="M112 124 C110 93, 95 86, 78 86 L75 124 Z" fill="#2B7A78" stroke="#1E2430" stroke-width="2.6"/>
-          <rect x="82" y="99" width="23" height="23" rx="3" fill="#FEF3C7" stroke="#1E2430" stroke-width="2.1" transform="rotate(-5 93 110)"/>
-          <path d="M89 109 C89 106, 93 106, 93 109 C93 106, 97 106, 97 109 C97 113, 93 115, 93 115 C93 115, 89 113, 89 109 Z" fill="#2B7A78"/>
-        `;
-        frontHair = `<path d="M36 47 C40 24, 90 24, 94 47 C84 36, 66 34, 50 42 C43 45, 39 47, 36 47 Z" fill="#3B2314" stroke="#1E2430" stroke-width="2.4"/>`;
-      } else if (charId === 'kaleena') {
-        skin = '#E8B792';
-        backHair = `<path d="M30 50 C28 18, 102 18, 100 50 L104 86 C98 92, 88 90, 84 82 L46 82 C42 90, 32 92, 26 86 Z" fill="#1F1A24" stroke="#1E2430" stroke-width="2.6"/>`;
-        outfit = `
-          <path d="M20 124 C22 94, 38 86, 65 86 C92 86, 108 94, 110 124 Z" fill="#FFFFFF" stroke="#1E2430" stroke-width="2.6"/>
-          <path d="M18 124 C20 93, 35 86, 51 86 L57 124 Z" fill="#C85A32" stroke="#1E2430" stroke-width="2.6"/>
-          <path d="M112 124 C110 93, 95 86, 79 86 L73 124 Z" fill="#C85A32" stroke="#1E2430" stroke-width="2.6"/>
-          <rect x="86" y="95" width="18" height="26" rx="3.5" fill="#1E2430" stroke="#1E2430" stroke-width="2"/>
-          <rect x="88.5" y="98.5" width="13" height="18" rx="1.5" fill="#FEF3C7"/>
-          <circle cx="95" cy="106" r="3.4" fill="#2B7A78"/>
-        `;
-        frontHair = `
-          <path d="M36 46 C40 23, 90 23, 94 46 C84 36, 72 34, 65 34 C58 34, 46 36, 36 46 Z" fill="#1F1A24" stroke="#1E2430" stroke-width="2.4"/>
-          <rect x="78" y="34" width="9" height="3.5" rx="1.5" fill="#F59E0B" stroke="#1E2430" stroke-width="1.3" transform="rotate(18 82 36)"/>
-        `;
-        accessories = `
-          <circle cx="35" cy="65" r="4.6" fill="none" stroke="#F59E0B" stroke-width="2.3"/>
-          <circle cx="95" cy="65" r="4.6" fill="none" stroke="#F59E0B" stroke-width="2.3"/>
-        `;
-      } else if (charId === 'thy') {
-        skin = '#F5CEA8';
-        backHair = `<path d="M31 52 C29 22, 101 22, 99 52 L101 80 C95 84, 86 83, 82 78 L48 78 C44 83, 35 84, 29 80 Z" fill="#18202C" stroke="#1E2430" stroke-width="2.6"/>`;
-        outfit = `
-          <path d="M18 124 C20 92, 36 85, 65 85 C94 85, 110 92, 112 124 Z" fill="#2D5DA1" stroke="#1E2430" stroke-width="2.6"/>
-          <path d="M47 86 Q65 98 83 86" fill="#23487E" stroke="#1E2430" stroke-width="2.2"/>
-          <line x1="56" y1="93" x2="54" y2="108" stroke="#E0F2FE" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="74" y1="93" x2="76" y2="108" stroke="#E0F2FE" stroke-width="2.2" stroke-linecap="round"/>
-          <text x="65" y="119" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="bold" fill="#FEF3C7">&lt;/&gt;</text>
-        `;
-        frontHair = `<path d="M36 46 C42 25, 88 25, 94 46 C84 37, 74 35, 62 39 C52 35, 42 38, 36 46 Z" fill="#18202C" stroke="#1E2430" stroke-width="2.4"/>`;
-      } else {
-        // Neftali
-        skin = '#DDA476';
-        outfit = `
-          <path d="M20 124 C22 94, 38 86, 65 86 C92 86, 108 94, 110 124 Z" fill="#FFFFFF" stroke="#1E2430" stroke-width="2.6"/>
-          <path d="M18 124 C20 92, 35 85, 52 85 L53 124 Z" fill="#6B3FA0" stroke="#1E2430" stroke-width="2.6"/>
-          <path d="M112 124 C110 92, 95 85, 78 85 L77 124 Z" fill="#6B3FA0" stroke="#1E2430" stroke-width="2.6"/>
-          <path d="M51 86 L65 108 L79 86" fill="none" stroke="#F59E0B" stroke-width="3.2"/>
-          <circle cx="65" cy="112" r="5.5" fill="#FAF7F0" stroke="#1E2430" stroke-width="2"/>
-          <path d="M65 109.5 V114.5 M62.5 112 H67.5" stroke="#6B3FA0" stroke-width="1.9" stroke-linecap="round"/>
-        `;
-        frontHair = `<path d="M35 46 C32 32, 42 20, 53 23 C59 17, 71 17, 77 23 C88 20, 98 32, 95 46 C87 37, 76 35, 65 36 C54 35, 43 37, 35 46 Z" fill="#211A16" stroke="#1E2430" stroke-width="2.5"/>`;
-        accessories = `
-          <circle cx="36" cy="57" r="5" fill="${skin}" stroke="#1E2430" stroke-width="2.2"/>
-          <circle cx="94" cy="57" r="5" fill="${skin}" stroke="#1E2430" stroke-width="2.2"/>
-        `;
-      }
+      const defaultPath = artPath || PAGES[1].lines[charId].artPath;
+      const imgSrc = state.customArtURLs[charId] || encodeAssetPath(defaultPath);
 
       return `
-        <div class="relative ${sizeClass} flex items-center justify-center">
-          <div class="speaking-ring opacity-0 transition-all duration-300 absolute inset-0 rounded-full border-4 border-amberGlow bg-amberSoft/35"></div>
-          <svg viewBox="0 0 130 128" class="relative z-10 w-full h-full overflow-visible" role="img" aria-label="${char.name} (${emotion})">
-            <circle cx="65" cy="68" r="52" fill="${char.aura}" />
-            ${backHair}
-            ${outfit}
-            <rect x="57" y="75" width="16" height="15" rx="6" fill="${skin}" stroke="#1E2430" stroke-width="2.4"/>
-            ${accessories}
-            <rect x="38" y="29" width="54" height="53" rx="24" fill="${skin}" stroke="#1E2430" stroke-width="2.6"/>
-            ${frontHair}
-            ${expr.brows}
-            ${expr.eyes}
-            <path d="M65 56 L63 61.5 L66.5 62" stroke="#1E2430" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
-            <ellipse cx="46" cy="61" rx="4.2" ry="2.2" fill="#E11D48" opacity="0.2"/>
-            <ellipse cx="84" cy="61" rx="4.2" ry="2.2" fill="#E11D48" opacity="0.2"/>
-            ${expr.mouth}
-            ${expr.icon}
-          </svg>
+        <div class="relative ${sizeClass} flex items-end justify-center">
+          <div class="pointer-events-none absolute inset-1 rounded-full transition-all duration-300"
+               style="background: radial-gradient(circle, ${char.aura}D9 0%, ${char.aura}55 56%, transparent 74%);"></div>
+          <div class="speaking-ring opacity-0 transition-all duration-300 absolute inset-1 rounded-full border-4 border-amberGlow bg-amberSoft/40 shadow-[0_0_20px_rgba(245,158,11,0.38)]"></div>
+          <img src="${imgSrc}"
+               alt="${char.name} (${emotion})"
+               class="relative z-10 w-full h-full object-contain object-bottom drop-shadow-[0_3px_6px_rgba(14,52,70,0.2)] select-none" />
         </div>
       `;
     }
@@ -1223,7 +1059,7 @@
     function getAllBubbleEntries() {
       const list = [];
       PAGES.filter(p => p.type === 'scene').forEach(p => {
-        CHAR_ORDER.forEach(cId => {
+        (p.speakerOrder || CHAR_ORDER).forEach(cId => {
           list.push({ pageId: p.id, pageTitle: p.pill, charId: cId, ...p.lines[cId] });
         });
       });
@@ -1320,27 +1156,23 @@
       renderTranscriptionBar(page);
       updateActiveVisuals();
 
-      // 1. Custom uploaded audio
-      if (state.customAudioURLs[line.bubbleId]) {
-        const a = new Audio(state.customAudioURLs[line.bubbleId]);
-        state.activeAudioEl = a;
-        a.onended = () => onAudioFinished(line.bubbleId);
-        a.onerror = () => speakWithTTS(charId, line.text, line.bubbleId);
-        a.play().catch(() => speakWithTTS(charId, line.text, line.bubbleId));
-        return;
-      }
-
-      // 2. Local ./audio/sceneX_character.mp3 -> 3. TTS fallback
-      const a = new Audio(`./audio/${line.bubbleId}.mp3`);
+      // 1. Custom uploaded audio override
+      const audioSrc = state.customAudioURLs[line.bubbleId] || encodeAssetPath(line.audioPath);
+      const a = new Audio(audioSrc);
       state.activeAudioEl = a;
       let fellBack = false;
+      const isCurrent = () => state.activeAudioEl === a && state.playingBubbleId === line.bubbleId;
       const fallback = () => {
-        if (fellBack || state.playingBubbleId !== line.bubbleId) return;
+        if (fellBack || !isCurrent()) return;
         fellBack = true;
         state.activeAudioEl = null;
         speakWithTTS(charId, line.text, line.bubbleId);
       };
-      a.onended = () => onAudioFinished(line.bubbleId);
+      a.onended = () => {
+        if (!isCurrent()) return;
+        state.activeAudioEl = null;
+        onAudioFinished(line.bubbleId);
+      };
       a.onerror = fallback;
       a.play().catch(fallback);
     }
@@ -1385,8 +1217,9 @@
       const cId = state.activeSpeakerCharId;
       const char = CHARACTERS[cId];
       const line = page.lines[cId];
-      const nextIdx = (CHAR_ORDER.indexOf(cId) + 1) % CHAR_ORDER.length;
-      const nextChar = CHARACTERS[CHAR_ORDER[nextIdx]];
+      const order = page.speakerOrder || CHAR_ORDER;
+      const nextIdx = (order.indexOf(cId) + 1) % order.length;
+      const nextChar = CHARACTERS[order[nextIdx]];
 
       bar.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-white/20">
@@ -1395,7 +1228,6 @@
             <span class="text-xs font-semibold text-sky-100">${char.major}</span>
             <span class="px-2 py-0.5 rounded-full bg-white/15 text-white text-[11px] font-semibold capitalize">${line.emotion}</span>
             <span class="px-2 py-0.5 rounded-full bg-white/10 text-sky-100 text-[11px]">${char.stance}</span>
-            ${line.isDraft ? `<span class="px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 text-[10px] font-bold">Editable Draft</span>` : ''}
           </div>
           <div class="flex items-center gap-2">
             <button type="button" onclick="toggleTranscriptVisibility()"
@@ -1446,7 +1278,7 @@
 
             <!-- Character Portrait -->
             <div id="char-wrap-${line.bubbleId}" class="transition-transform">
-              ${renderCharacterAvatar(cId, line.emotion)}
+              ${renderCharacterAvatar(cId, line.emotion, 'w-28 h-32 sm:w-32 sm:h-36', line.artPath)}
             </div>
 
             <!-- Dynamic Emotion Label (Always Left-to-Right, Never Mirrored) -->
@@ -1610,13 +1442,15 @@
     function renderCoverCastPreview() {
       const wrap = document.getElementById('cover-cast-preview');
       if (!wrap) return;
-      const previewEmotions = { cecilia: 'concerned', kaleena: 'optimistic', thy: 'stressed', neftali: 'thoughtful' };
-      wrap.innerHTML = CHAR_ORDER.map(cId => `
-        <div class="flex flex-col items-center">
-          ${renderCharacterAvatar(cId, previewEmotions[cId], 'w-16 h-16 sm:w-20 sm:h-20')}
-          <span class="text-[11px] font-bold text-white mt-1">${CHARACTERS[cId].name}</span>
-        </div>
-      `).join('');
+      wrap.innerHTML = CHAR_ORDER.map(cId => {
+        const introLine = PAGES[1].lines[cId];
+        return `
+          <div class="flex flex-col items-center">
+            ${renderCharacterAvatar(cId, introLine.emotion, 'w-16 h-20 sm:w-20 sm:h-24', introLine.artPath)}
+            <span class="text-[11px] font-bold text-white mt-1">${CHARACTERS[cId].name}</span>
+          </div>
+        `;
+      }).join('');
     }
 
     function goToPage(targetIdx) {
@@ -1670,23 +1504,29 @@
     function updateStudioStatus() {
       const a = Object.keys(state.customArtURLs).length;
       const v = Object.keys(state.customAudioURLs).length;
-      document.getElementById('studio-status').textContent = `${a} custom art · ${v} custom audio`;
+      const extra = (a || v) ? ` (${a} art override · ${v} audio override)` : '';
+      document.getElementById('studio-status').textContent = `16 PNGs & 16 .m4a clips loaded${extra}`;
     }
 
     function renderStudioArt() {
       document.getElementById('studio-art-list').innerHTML = CHAR_ORDER.map(cId => {
         const c = CHARACTERS[cId];
         const has = !!state.customArtURLs[cId];
+        const previewSrc = has ? state.customArtURLs[cId] : encodeAssetPath(PAGES[1].lines[cId].artPath);
         return `
           <div class="bg-white rounded-xl border border-ink/20 p-3 flex items-center justify-between gap-2">
-            <div>
-              <div class="font-bold text-sm text-ink">${c.name}</div>
-              <div class="text-xs text-slate-600">${c.major}</div>
+            <div class="flex items-center gap-2.5">
+              <img src="${previewSrc}" alt="${c.name}" class="w-10 h-12 object-contain object-bottom rounded bg-paperEdge p-0.5 border border-ink/10" />
+              <div>
+                <div class="font-bold text-sm text-ink">${c.name}</div>
+                <div class="text-xs text-slate-600">${c.major}</div>
+                <div class="text-[11px] font-semibold text-tealDark">${has ? 'Custom override active' : '✓ Loaded (Pages 1–4 PNGs)'}</div>
+              </div>
             </div>
             <div class="flex items-center gap-1.5">
               ${has ? `<button type="button" onclick="resetArt('${cId}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">Reset</button>` : ''}
               <label class="cursor-pointer px-3 py-1 rounded-lg bg-paper hover:bg-ink hover:text-white text-ink border border-ink/25 text-xs font-bold transition">
-                ${has ? 'Replace' : 'Upload PNG/SVG'}
+                ${has ? 'Replace' : 'Override'}
                 <input type="file" accept="image/png,image/svg+xml,image/webp" class="hidden" onchange="uploadArt('${cId}', this)" />
               </label>
             </div>
@@ -1724,16 +1564,17 @@
         return `
           <div class="p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div>
-              <div class="font-mono font-bold text-ink">${e.bubbleId}.mp3</div>
-              <div class="text-[11px] text-slate-600">${e.pageTitle} · <strong>${CHARACTERS[e.charId].name}</strong></div>
+              <div class="font-mono font-bold text-ink">${e.audioPath}</div>
+              <div class="text-[11px] text-slate-600">${e.pageTitle} · <strong>${CHARACTERS[e.charId].name}</strong> · <span class="text-tealDark font-semibold">${has ? 'Custom override active' : '✓ Ready (.m4a)'}</span></div>
             </div>
             <div class="flex items-center gap-2">
               <button type="button" onclick="triggerCharacterSpeech(${e.pageId}, '${e.charId}')"
                       class="px-2.5 py-1 rounded-lg bg-amberSoft text-ink font-bold hover:bg-amber-200 transition">
                 Test ▶
               </button>
+              ${has ? `<button type="button" onclick="resetAudio('${e.bubbleId}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 font-bold">Reset</button>` : ''}
               <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-paper hover:bg-ink hover:text-white text-ink border border-ink/25 font-bold transition">
-                ${has ? '✓ Loaded (Swap)' : 'Upload Audio'}
+                ${has ? 'Replace' : 'Override'}
                 <input type="file" accept="audio/*" class="hidden" onchange="uploadAudio('${e.bubbleId}', this)" />
               </label>
             </div>
@@ -1749,7 +1590,17 @@
       state.customAudioURLs[bubbleId] = URL.createObjectURL(f);
       renderStudioAudio();
       updateStudioStatus();
-      showToast(`Loaded audio clip for ${bubbleId}!`);
+      showToast(`Loaded audio override for ${bubbleId}!`);
+    }
+
+    function resetAudio(bubbleId) {
+      if (state.customAudioURLs[bubbleId]) {
+        URL.revokeObjectURL(state.customAudioURLs[bubbleId]);
+        delete state.customAudioURLs[bubbleId];
+      }
+      renderStudioAudio();
+      updateStudioStatus();
+      showToast(`Restored default .m4a recording for ${bubbleId}.`);
     }
 
     function renderStudioScripts() {
@@ -1758,7 +1609,7 @@
         <div class="bg-white rounded-xl border border-ink/20 p-3">
           <div class="flex items-center justify-between mb-1.5">
             <span class="text-xs font-bold text-ink">${e.pageTitle} — ${CHARACTERS[e.charId].name} (${CHARACTERS[e.charId].major})</span>
-            ${e.isDraft ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold">Editable Draft</span>` : ''}
+            <span class="px-2 py-0.5 rounded-full bg-tealDark/10 text-tealDark text-[10px] font-bold capitalize">${e.emotion}</span>
           </div>
           <textarea rows="3" onchange="updateScriptLine(${e.pageId}, '${e.charId}', this.value)"
                     class="w-full rounded-lg border border-ink/25 p-2 text-xs text-ink focus:outline-none focus:border-tealDark">${e.text}</textarea>
@@ -1768,7 +1619,6 @@
 
     function updateScriptLine(pageId, charId, newText) {
       PAGES[pageId].lines[charId].text = newText.trim();
-      PAGES[pageId].lines[charId].isDraft = false;
       if (state.currentPage === pageId) renderTranscriptionBar(PAGES[pageId]);
       showToast(`Saved script for ${CHARACTERS[charId].name} (Page ${pageId})!`);
     }
@@ -1787,7 +1637,7 @@
         return;
       }
       state.autoPlaying = true;
-      state.autoQueue = [...CHAR_ORDER];
+      state.autoQueue = [...(page.speakerOrder || CHAR_ORDER)];
       updatePlaySceneBtn();
       triggerCharacterSpeech(page.id, state.autoQueue.shift(), true);
     });
