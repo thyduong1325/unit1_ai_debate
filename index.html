@@ -1170,18 +1170,22 @@
     }
 
     function renderScenePage(page) {
+      const order = page.speakerOrder || CHAR_ORDER;
       const charactersRow = CHAR_ORDER.map(cId => {
         const char = CHARACTERS[cId];
         const line = page.lines[cId];
         const isHeard = state.heardBubbles.has(line.bubbleId);
+        const stepNum = order.indexOf(cId) + 1;
 
         return `
           <div class="flex flex-col items-center justify-end">
             <!-- Floating Dark-Teal Oval Speech Bubble -->
             <button id="oval-${line.bubbleId}" type="button"
                     onclick="triggerCharacterSpeech(${page.id}, '${cId}')"
+                    aria-label="Speaker ${stepNum}: ${char.name}, click to hear"
                     class="oval-bubble-btn px-4 py-2 mb-3.5 min-w-[132px] sm:min-w-[146px] text-center cursor-pointer focus:outline-none">
               <div class="flex items-center justify-center gap-1.5 text-xs sm:text-sm font-extrabold leading-tight">
+                <span class="text-amberGlow font-extrabold text-xs tabular-nums">${stepNum}.</span>
                 <span>${char.name} ▶</span>
                 <span id="chk-${line.bubbleId}" class="${isHeard ? '' : 'hidden'} text-amberGlow text-xs" title="Heard">✓</span>
               </div>
