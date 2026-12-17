@@ -276,19 +276,12 @@
         <!-- Populated by JS -->
       </nav>
 
-      <!-- Right Controls: Play Scene, Studio, Heard Counter -->
+      <!-- Right Controls: Play Scene, Heard Counter -->
       <div class="flex flex-wrap items-center gap-2">
         <button id="play-scene-btn" type="button"
                 class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-amberGlow hover:bg-amber-600 text-ink shadow-sm transition active:scale-95">
           <svg id="play-scene-icon" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
           <span id="play-scene-label">Play Scene</span>
-        </button>
-
-        <button id="open-studio-btn" type="button"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-ink text-ink hover:text-white border border-ink/30 transition">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
-          <span class="hidden sm:inline">Assets &amp; Script Studio</span>
-          <span class="sm:hidden">Studio</span>
         </button>
 
         <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-tealDark/10 text-tealDark border border-tealDark/25">
@@ -387,68 +380,6 @@
       </button>
     </div>
   </footer>
-
-  <!-- 3-TAB PRODUCTION STUDIO MODAL: ART, AUDIO, SCRIPTS -->
-  <div id="studio-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 backdrop-blur-sm p-4">
-    <div class="bg-paper rounded-2xl border-2 border-ink shadow-2xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden">
-      <div class="px-6 py-4 bg-ink text-white flex items-center justify-between">
-        <div>
-          <h2 class="font-serif text-lg font-bold">Assets &amp; Script Studio</h2>
-          <p class="text-xs text-slate-200 mt-0.5">All final Open Peeps PNGs, .m4a voiceovers, and scripts are loaded automatically.</p>
-        </div>
-        <button id="close-studio-btn" type="button" class="p-1.5 rounded-lg hover:bg-white/15 transition" aria-label="Close studio">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-
-      <!-- 3 Studio Tabs -->
-      <div class="flex border-b border-ink/20 bg-paperEdge px-5 pt-2 gap-1.5 overflow-x-auto">
-        <button id="tab-btn-art" type="button" onclick="switchStudioTab('art')"
-                class="px-4 py-2 text-xs sm:text-sm font-bold rounded-t-lg border-t border-l border-r border-ink/20 bg-paper text-ink whitespace-nowrap">
-          1. Open Peeps Art (16)
-        </button>
-        <button id="tab-btn-audio" type="button" onclick="switchStudioTab('audio')"
-                class="px-4 py-2 text-xs sm:text-sm font-bold rounded-t-lg text-slate-600 hover:text-ink whitespace-nowrap">
-          2. Voiceover Audio (16)
-        </button>
-        <button id="tab-btn-scripts" type="button" onclick="switchStudioTab('scripts')"
-                class="px-4 py-2 text-xs sm:text-sm font-bold rounded-t-lg text-slate-600 hover:text-ink whitespace-nowrap">
-          3. Final Scripts (16)
-        </button>
-      </div>
-
-      <!-- Tab 1: Open Peeps Art -->
-      <div id="tab-panel-art" class="p-5 overflow-y-auto space-y-4">
-        <div class="bg-amberSoft/75 border border-amberGlow/40 rounded-xl p-3 text-xs sm:text-sm text-ink">
-          <strong>Open Peeps Loaded:</strong> All 16 scene-specific PNG portraits from <code class="bg-white px-1 rounded font-mono text-[11px]">Page 1/</code>–<code class="bg-white px-1 rounded font-mono text-[11px]">Page 4/</code> are active by default. You can optionally upload a temporary image override per student below.
-        </div>
-        <div id="studio-art-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-      </div>
-
-      <!-- Tab 2: Voiceover Audio -->
-      <div id="tab-panel-audio" class="hidden p-5 overflow-y-auto space-y-4">
-        <div class="bg-amberSoft/75 border border-amberGlow/40 rounded-xl p-3 text-xs sm:text-sm text-ink">
-          <strong>Voiceover Clips Ready:</strong> All 16 team <code class="bg-white px-1 rounded font-mono text-[11px]">.m4a</code> recordings from <code class="bg-white px-1 rounded font-mono text-[11px]">Page 1/</code>–<code class="bg-white px-1 rounded font-mono text-[11px]">Page 4/</code> play automatically on click (with browser speech fallback if a clip fails to load).
-        </div>
-        <div id="studio-audio-list" class="divide-y divide-ink/15 border border-ink/20 rounded-xl bg-white"></div>
-      </div>
-
-      <!-- Tab 3: Edit Scripts -->
-      <div id="tab-panel-scripts" class="hidden p-5 overflow-y-auto space-y-4">
-        <div class="bg-amberSoft/75 border border-amberGlow/40 rounded-xl p-3 text-xs sm:text-sm text-ink">
-          <strong>Final Script Inspector:</strong> All finalized STCM 250 lines are loaded. You can adjust any line below to preview transcript updates live.
-        </div>
-        <div id="studio-scripts-list" class="space-y-4"></div>
-      </div>
-
-      <div class="px-6 py-3 bg-paperEdge border-t border-ink/15 flex items-center justify-between">
-        <span id="studio-status" class="text-xs font-semibold text-tealDark">16 PNGs &amp; 16 .m4a clips loaded</span>
-        <button id="done-studio-btn" type="button" class="px-4 py-1.5 rounded-lg bg-ink text-white text-xs sm:text-sm font-bold hover:bg-tealDark transition">
-          Done
-        </button>
-      </div>
-    </div>
-  </div>
 
   <!-- TOAST MESSAGE (No alert()) -->
   <div id="toast-box" class="fixed bottom-16 right-5 z-50 hidden max-w-sm bg-ink text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg border border-amberGlow/50"></div>
@@ -1007,7 +938,7 @@
     function renderCharacterAvatar(charId, emotion = 'thoughtful', sizeClass = 'w-28 h-32 sm:w-32 sm:h-36', artPath = null) {
       const char = CHARACTERS[charId];
       const defaultPath = artPath || PAGES[1].lines[charId].artPath;
-      const imgSrc = state.customArtURLs[charId] || encodeAssetPath(defaultPath);
+      const imgSrc = encodeAssetPath(defaultPath);
 
       return `
         <div class="relative ${sizeClass} flex items-end justify-center">
@@ -1031,8 +962,6 @@
       playingBubbleId: null,       // Currently playing audio bubbleId
       hideTranscriptText: false,   // Hide/Show toggle inside Transcription bar
       heardBubbles: new Set(),
-      customArtURLs: {},           // { cecilia: url, ... }
-      customAudioURLs: {},         // { scene1_cecilia: url, ... }
       activeAudioEl: null,
       autoPlaying: false,
       autoQueue: [],
@@ -1054,16 +983,6 @@
       el.classList.remove('hidden');
       clearTimeout(el._t);
       el._t = setTimeout(() => el.classList.add('hidden'), 3000);
-    }
-
-    function getAllBubbleEntries() {
-      const list = [];
-      PAGES.filter(p => p.type === 'scene').forEach(p => {
-        (p.speakerOrder || CHAR_ORDER).forEach(cId => {
-          list.push({ pageId: p.id, pageTitle: p.pill, charId: cId, ...p.lines[cId] });
-        });
-      });
-      return list;
     }
 
     function stopAllAudio(clearQueue = true) {
@@ -1156,8 +1075,8 @@
       renderTranscriptionBar(page);
       updateActiveVisuals();
 
-      // 1. Custom uploaded audio override
-      const audioSrc = state.customAudioURLs[line.bubbleId] || encodeAssetPath(line.audioPath);
+      // Play local .m4a recording (with browser speech fallback if unavailable)
+      const audioSrc = encodeAssetPath(line.audioPath);
       const a = new Audio(audioSrc);
       state.activeAudioEl = a;
       let fellBack = false;
@@ -1485,146 +1404,7 @@
     function prevPage() { goToPage(state.currentPage - 1); }
 
     // =========================================================================
-    // 7. 3-TAB PRODUCTION STUDIO MODAL (ART, AUDIO, LIVE SCRIPT EDITOR)
-    // =========================================================================
-    function switchStudioTab(tab) {
-      ['art', 'audio', 'scripts'].forEach(t => {
-        const btn = document.getElementById(`tab-btn-${t}`);
-        const pnl = document.getElementById(`tab-panel-${t}`);
-        if (t === tab) {
-          btn.className = 'px-4 py-2 text-xs sm:text-sm font-bold rounded-t-lg border-t border-l border-r border-ink/20 bg-paper text-ink whitespace-nowrap';
-          pnl.classList.remove('hidden');
-        } else {
-          btn.className = 'px-4 py-2 text-xs sm:text-sm font-bold rounded-t-lg text-slate-600 hover:text-ink whitespace-nowrap';
-          pnl.classList.add('hidden');
-        }
-      });
-    }
-
-    function updateStudioStatus() {
-      const a = Object.keys(state.customArtURLs).length;
-      const v = Object.keys(state.customAudioURLs).length;
-      const extra = (a || v) ? ` (${a} art override · ${v} audio override)` : '';
-      document.getElementById('studio-status').textContent = `16 PNGs & 16 .m4a clips loaded${extra}`;
-    }
-
-    function renderStudioArt() {
-      document.getElementById('studio-art-list').innerHTML = CHAR_ORDER.map(cId => {
-        const c = CHARACTERS[cId];
-        const has = !!state.customArtURLs[cId];
-        const previewSrc = has ? state.customArtURLs[cId] : encodeAssetPath(PAGES[1].lines[cId].artPath);
-        return `
-          <div class="bg-white rounded-xl border border-ink/20 p-3 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <img src="${previewSrc}" alt="${c.name}" class="w-10 h-12 object-contain object-bottom rounded bg-paperEdge p-0.5 border border-ink/10" />
-              <div>
-                <div class="font-bold text-sm text-ink">${c.name}</div>
-                <div class="text-xs text-slate-600">${c.major}</div>
-                <div class="text-[11px] font-semibold text-tealDark">${has ? 'Custom override active' : '✓ Loaded (Pages 1–4 PNGs)'}</div>
-              </div>
-            </div>
-            <div class="flex items-center gap-1.5">
-              ${has ? `<button type="button" onclick="resetArt('${cId}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">Reset</button>` : ''}
-              <label class="cursor-pointer px-3 py-1 rounded-lg bg-paper hover:bg-ink hover:text-white text-ink border border-ink/25 text-xs font-bold transition">
-                ${has ? 'Replace' : 'Override'}
-                <input type="file" accept="image/png,image/svg+xml,image/webp" class="hidden" onchange="uploadArt('${cId}', this)" />
-              </label>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function uploadArt(cId, input) {
-      const f = input.files && input.files[0];
-      if (!f) return;
-      if (state.customArtURLs[cId]) URL.revokeObjectURL(state.customArtURLs[cId]);
-      state.customArtURLs[cId] = URL.createObjectURL(f);
-      renderStudioArt();
-      updateStudioStatus();
-      renderCurrentPage();
-      showToast(`Updated portrait for ${CHARACTERS[cId].name}!`);
-    }
-
-    function resetArt(cId) {
-      if (state.customArtURLs[cId]) {
-        URL.revokeObjectURL(state.customArtURLs[cId]);
-        delete state.customArtURLs[cId];
-      }
-      renderStudioArt();
-      updateStudioStatus();
-      renderCurrentPage();
-      showToast(`Reset ${CHARACTERS[cId].name} to default illustration.`);
-    }
-
-    function renderStudioAudio() {
-      const entries = getAllBubbleEntries();
-      document.getElementById('studio-audio-list').innerHTML = entries.map(e => {
-        const has = !!state.customAudioURLs[e.bubbleId];
-        return `
-          <div class="p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div>
-              <div class="font-mono font-bold text-ink">${e.audioPath}</div>
-              <div class="text-[11px] text-slate-600">${e.pageTitle} · <strong>${CHARACTERS[e.charId].name}</strong> · <span class="text-tealDark font-semibold">${has ? 'Custom override active' : '✓ Ready (.m4a)'}</span></div>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="triggerCharacterSpeech(${e.pageId}, '${e.charId}')"
-                      class="px-2.5 py-1 rounded-lg bg-amberSoft text-ink font-bold hover:bg-amber-200 transition">
-                Test ▶
-              </button>
-              ${has ? `<button type="button" onclick="resetAudio('${e.bubbleId}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 font-bold">Reset</button>` : ''}
-              <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-paper hover:bg-ink hover:text-white text-ink border border-ink/25 font-bold transition">
-                ${has ? 'Replace' : 'Override'}
-                <input type="file" accept="audio/*" class="hidden" onchange="uploadAudio('${e.bubbleId}', this)" />
-              </label>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function uploadAudio(bubbleId, input) {
-      const f = input.files && input.files[0];
-      if (!f) return;
-      if (state.customAudioURLs[bubbleId]) URL.revokeObjectURL(state.customAudioURLs[bubbleId]);
-      state.customAudioURLs[bubbleId] = URL.createObjectURL(f);
-      renderStudioAudio();
-      updateStudioStatus();
-      showToast(`Loaded audio override for ${bubbleId}!`);
-    }
-
-    function resetAudio(bubbleId) {
-      if (state.customAudioURLs[bubbleId]) {
-        URL.revokeObjectURL(state.customAudioURLs[bubbleId]);
-        delete state.customAudioURLs[bubbleId];
-      }
-      renderStudioAudio();
-      updateStudioStatus();
-      showToast(`Restored default .m4a recording for ${bubbleId}.`);
-    }
-
-    function renderStudioScripts() {
-      const entries = getAllBubbleEntries();
-      document.getElementById('studio-scripts-list').innerHTML = entries.map(e => `
-        <div class="bg-white rounded-xl border border-ink/20 p-3">
-          <div class="flex items-center justify-between mb-1.5">
-            <span class="text-xs font-bold text-ink">${e.pageTitle} — ${CHARACTERS[e.charId].name} (${CHARACTERS[e.charId].major})</span>
-            <span class="px-2 py-0.5 rounded-full bg-tealDark/10 text-tealDark text-[10px] font-bold capitalize">${e.emotion}</span>
-          </div>
-          <textarea rows="3" onchange="updateScriptLine(${e.pageId}, '${e.charId}', this.value)"
-                    class="w-full rounded-lg border border-ink/25 p-2 text-xs text-ink focus:outline-none focus:border-tealDark">${e.text}</textarea>
-        </div>
-      `).join('');
-    }
-
-    function updateScriptLine(pageId, charId, newText) {
-      PAGES[pageId].lines[charId].text = newText.trim();
-      if (state.currentPage === pageId) renderTranscriptionBar(PAGES[pageId]);
-      showToast(`Saved script for ${CHARACTERS[charId].name} (Page ${pageId})!`);
-    }
-
-    // =========================================================================
-    // 8. EVENTS & INITIALIZATION
+    // 7. EVENTS & INITIALIZATION
     // =========================================================================
     document.getElementById('play-scene-btn').addEventListener('click', () => {
       if (state.autoPlaying) {
@@ -1643,24 +1423,11 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      const modalOpen = !document.getElementById('studio-modal').classList.contains('hidden');
-      if (modalOpen) return;
       if (e.key === 'ArrowRight') nextPage();
       if (e.key === 'ArrowLeft') prevPage();
     });
 
-    const studioModal = document.getElementById('studio-modal');
-    const openStudio = () => { studioModal.classList.remove('hidden'); studioModal.classList.add('flex'); };
-    const closeStudio = () => { studioModal.classList.add('hidden'); studioModal.classList.remove('flex'); };
-    document.getElementById('open-studio-btn').addEventListener('click', openStudio);
-    document.getElementById('close-studio-btn').addEventListener('click', closeStudio);
-    document.getElementById('done-studio-btn').addEventListener('click', closeStudio);
-    studioModal.addEventListener('click', (e) => { if (e.target === studioModal) closeStudio(); });
-
     document.addEventListener('DOMContentLoaded', () => {
-      renderStudioArt();
-      renderStudioAudio();
-      renderStudioScripts();
       renderCurrentPage();
     });
   </script>
